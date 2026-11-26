@@ -4,67 +4,303 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Trades Supply Proposal · Syntech Recruitment</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<title>Trades Supply Proposal · Syntech Recruitment × Atlantic Projects Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:SynSig;src:url(caveat.ttf) format("truetype");font-weight:700}
-:root{--red:#E8302A;--btn:#CC2A24;--ink:#141414;--mut:#5A5A57;--line:#E2E2DF;--soft:#F4F4F3;--navy:#1B2A6B;--ok:#1D6B3A;--okb:#E7F4EC}
-*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
-body{font:15px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#EDEDEA}
+:root{--red:#E8302A;--red2:#CC2A24;--ink:#121212;--mut:#5C5C58;--line:#E4E4E0;--soft:#F5F5F3;--k:#0A0A0A;--navy:#1B2A6B;--ok:#1D6B3A;--okb:#E7F4EC}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,.mont{font-family:Montserrat,Inter,sans-serif}
+a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;background:#0B0B0B;color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;height:62px;border-bottom:3px solid var(--red)}
-.top img{height:62px;width:190px;object-fit:cover}
-.top .t{display:flex;flex-direction:column;line-height:1.25;min-width:0}.top .t b{font:700 15px Montserrat,Inter,sans-serif}.top .t span{font-size:12px;color:#B5B5B0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .dl{margin-left:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--btn);background:var(--btn);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;border-color:#555;color:#fff}.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.link{background:none;border:0;padding:4px 0;color:var(--mut);font-weight:600;text-decoration:underline;cursor:pointer;align-self:flex-start}
-.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
-.pages{display:flex;flex-direction:column;gap:18px}
-.pages img{width:100%;height:auto;aspect-ratio:595/842;display:block;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.06),0 12px 30px rgba(0,0,0,.08)}
-.side{position:sticky;top:84px;background:#fff;border-radius:16px;box-shadow:0 2px 6px rgba(0,0,0,.05),0 12px 30px rgba(0,0,0,.08);padding:22px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 104px);overflow:auto}
-.side>*{flex-shrink:0}
-.side h2{margin:0;font:800 20px Montserrat,Inter,sans-serif}.side h3{margin:4px 0 0;font:700 14px Montserrat,Inter,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{font:700 12px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #222}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.bar img{height:60px;width:170px;object-fit:cover}
+.bar nav{display:flex;gap:22px;align-items:center}
+.bar nav a{color:#CFCFCB;text-decoration:none;font-size:14px;font-weight:500}.bar nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;border:0;background:var(--red2);color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
+
+/* hero */
+.hero{background:#0A0A0A;color:#fff;position:relative}
+.hero .hb{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center}
+.hero .hr{height:5px;background:var(--red)}
+.hero .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:76px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.025em;margin:14px 0 12px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{font:500 18px Montserrat,sans-serif;color:#CFCFCB;margin:0}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px;padding-top:22px;border-top:1px solid #2A2A2A}
+.meta span{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A8A86;margin-bottom:4px}
+.meta b{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px;position:relative;z-index:2}
+.stat{background:#fff;border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.10);border-top:4px solid var(--k)}
+.stat.hl{border-top-color:var(--red)}
+.stat b{display:block;font:800 30px Montserrat,sans-serif;letter-spacing:-.02em}
+.stat span{font:700 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+
+/* sections */
+section.s{padding:72px 0 0}
+section.s h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
+.lead{font-size:18px;color:#333;max-width:720px;margin:0 0 28px}
+table{width:100%;border-collapse:collapse}
+th{font:700 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);text-align:left;padding:12px 16px;border-bottom:2px solid var(--ink)}
+td{padding:15px 16px;border-bottom:1px solid var(--line)}
+.r{text-align:right}
+tr.tot td{font-weight:800;border-bottom:0;background:var(--soft)}
+.red{color:var(--red)}
+.chip{display:inline-block;font:700 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#FDECEB;color:#B8221D}.chip.k{background:#EDEDEA;color:var(--ink)}
+.note{color:var(--mut);font-size:14px;margin:14px 0 0}
+
+.opts{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.opt{border-radius:20px;padding:30px;border:1.5px solid var(--line);position:relative}
+.opt.a{background:var(--k);color:#fff;border:0}
+.opt .tag{position:absolute;top:-12px;left:30px;background:var(--red);color:#fff;font:700 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.opt h3{margin:0;font:700 14px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9A9A96}
+.opt .price{display:flex;align-items:baseline;gap:10px;margin:12px 0 18px}
+.opt .price b{font:800 52px Montserrat,sans-serif;letter-spacing:-.03em;line-height:1}
+.opt.a .price b{color:var(--red)}
+.opt ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.opt li{display:flex;gap:10px;font-size:15px}
+.opt li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.4 5.2l1.8 1.8 3.6-4' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.opt.b li::before{background:#E4E4E0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 5h4' stroke='%235C5C58' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.opt.a li{color:#E4E4E0}
+.cmp{margin-top:28px}
+.save{margin-top:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:20px 24px;border-left:5px solid var(--red)}
+.save b{font:800 28px Montserrat,sans-serif;color:var(--red);letter-spacing:-.02em}
+.save span{color:var(--mut);font-size:15px;max-width:620px}
+
+.guar{background:var(--k);color:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
+.guar .big b{display:block;font:800 120px/0.9 Montserrat,sans-serif;color:var(--red);letter-spacing:-.04em}
+.guar .big span{font:700 18px Montserrat,sans-serif}
+.guar p{color:#D6D6D2;margin:0 0 22px;font-size:16px}
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.conds div{border-top:1px solid #333;padding-top:12px}
+.conds b{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.conds span{font-size:14px;color:#E4E4E0}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cols h3{font:800 20px Montserrat,sans-serif;margin:0 0 14px}
+.terms td:first-child{font-weight:700;width:38%}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.4 5.2l1.8 1.8 3.6-4' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.steps3 div{border-top:4px solid var(--k);padding-top:16px}.steps3 div:first-child{border-top-color:var(--red)}
+.steps3 em{font:800 34px Montserrat,sans-serif;font-style:normal;color:#D6D6D2;display:block}.steps3 div:first-child em{color:var(--red)}
+.steps3 b{display:block;font:700 17px Montserrat,sans-serif;margin:4px 0}.steps3 span{color:var(--mut);font-size:15px}
+
+/* signing */
+.signwrap{background:var(--soft);margin-top:80px;padding:72px 0 80px;border-top:1px solid var(--line)}
+.parties{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:start}
+.card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 30px rgba(0,0,0,.06)}
+.card .who{font:700 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.card h3{font:800 20px Montserrat,sans-serif;margin:6px 0 18px}
+.syn{border-top:5px solid var(--red)}.apc{border-top:5px solid var(--k)}
+.fld{margin-bottom:16px}.fld>span{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.fld div{border-bottom:1px solid #A6A6A2;padding-bottom:6px;min-height:30px}
+.sigtxt{font:700 40px/1.1 SynSig,cursive;color:var(--navy)}
 .small{font-size:13px}.muted{color:var(--mut)}
-.steps{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--soft);border-radius:12px}
-.steps div{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:600}
-.steps i{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--mut)}
-.steps .ok i{background:var(--ok);border-color:var(--ok);color:#fff}
-label.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
-label.f input,textarea{padding:10px 12px;border:1.5px solid #D4D4D0;border-radius:10px;min-height:44px;background:#fff}
-.seg{display:inline-flex;border:1.5px solid #D4D4D0;border-radius:10px;overflow:hidden;align-self:flex-start}.seg button{border:0;background:#fff;padding:0 16px;min-height:38px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:#141414;color:#fff}
-.preview{border:1.5px dashed #D9A900;background:#FFF9DC;border-radius:10px;padding:10px 14px;min-height:74px;display:flex;flex-direction:column;justify-content:center}
-.preview .sf{font:700 38px SynSig,Caveat,cursive;color:var(--navy);line-height:1.1;word-break:break-word}
-canvas{width:100%;height:130px;border:1.5px dashed #D9A900;background:#FFF9DC;border-radius:10px;touch-action:none;cursor:crosshair}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer}.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--btn);flex:none}
-.note{display:flex;gap:10px;font-size:12.5px;color:var(--mut);background:var(--soft);border-radius:10px;padding:10px 12px}
-.err{background:#FDECEB;color:#8E1A16;border-radius:10px;padding:10px 12px;font-size:13.5px}
-.gate{display:flex;flex-direction:column;gap:10px;background:var(--soft);border-radius:12px;padding:14px;font-size:13.5px}
-.done{display:flex;flex-direction:column;gap:12px}
-.done .tick{width:54px;height:54px;border-radius:50%;background:var(--okb);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;word-break:break-all;background:var(--soft);padding:8px 10px;border-radius:8px}
-/* lock screen */
-.lock{min-height:calc(100vh - 62px);display:grid;place-items:center;padding:24px}
-.lock .card{width:100%;max-width:440px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:14px}
-.lock h1{margin:0;font:800 24px Montserrat,Inter,sans-serif}
-.vfy{max-width:1280px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-@media(max-width:980px){.wrap{grid-template-columns:1fr}.side{position:static;max-height:none}.top .t span{display:none}.top img{width:130px}}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;margin-bottom:14px}
+label.f input,textarea{padding:12px 14px;border:1.5px solid #D2D2CE;border-radius:10px;min-height:48px;background:#fff;width:100%}
+label.f input:focus,textarea:focus{border-color:var(--ink);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:inline-flex;border:1.5px solid #D2D2CE;border-radius:10px;overflow:hidden;margin-bottom:14px}.seg button{border:0;background:#fff;padding:0 18px;min-height:40px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pad{border:1.5px solid #D2D2CE;border-radius:12px;background:#FCFCFB;min-height:110px;display:flex;flex-direction:column;justify-content:center;padding:12px 18px;margin-bottom:6px}
+.pad .sigtxt{font-size:46px}
+canvas{width:100%;height:140px;border:1.5px dashed #B9B9B5;border-radius:12px;background:#FCFCFB;touch-action:none;cursor:crosshair;display:block}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;cursor:pointer;margin:12px 0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red2);flex:none}
+.err{background:#FDECEB;color:#8E1A16;border-radius:10px;padding:12px 14px;font-size:14px;margin:10px 0}
+.link{background:none;border:0;padding:6px 0;color:var(--mut);font-weight:600;text-decoration:underline;cursor:pointer;font-size:14px}
+.fine{font-size:13px;color:var(--mut);margin-top:14px;line-height:1.55}
+.declined,.done{text-align:left}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--okb);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-bottom:12px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;background:var(--soft);padding:10px 12px;border-radius:8px}
+
+footer{background:var(--k);color:#9A9A96;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 24px}
+footer b{color:#fff}
+.vfy{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vfy label{cursor:pointer;color:#fff;text-decoration:underline}
+
+@media(max-width:860px){
+  .bar nav a{display:none}
+  .hero .wrap{padding-top:30px}
+  .meta,.stats{grid-template-columns:1fr 1fr}
+  .opts,.cols,.parties,.guar,.conds,.steps3,.row2{grid-template-columns:1fr}
+  .guar{padding:28px;gap:16px}.guar .big b{font-size:84px}
+  .opt{padding:26px}.card{padding:22px}
+  td,th{padding:12px 10px}
+}
 </style>
 </head>
 <body>
-<header class="top">
+
+<header class="bar"><div class="wrap">
   <img src="logo.png" alt="Syntech Recruitment">
-  <div class="t"><b>Trades Supply Proposal</b><span>Atlantic Projects Company · Edmonton Waste-to-Energy Boiler Installation</span></div>
-  <a class="btn ghost dl" id="dl" href="proposal.pdf" download="Syntech-Trades-Supply-Proposal.pdf">Download PDF</a>
-</header>
-<div id="app"></div>
-<div class="vfy" id="vfy" hidden>
-  <span><b>Verify a document:</b> check whether a copy of this proposal is unchanged.</span>
-  <label class="btn light" style="min-height:36px;font-size:13px">Choose PDF<input type="file" accept="application/pdf" id="vfile" hidden></label>
-  <span id="vres"></span>
+  <nav><a href="#requirement">Requirement</a><a href="#fees">Fees</a><a href="#guarantee">Guarantee</a><a href="#terms">Terms</a><a class="btn sm" href="#sign" id="topsign">Review &amp; sign</a></nav>
+</div></header>
+
+<div class="hero"><img class="hb" src="logo.png" alt=""><div class="hr"></div><div class="wrap">
+  <div class="eyebrow">Proposal · Trades Supply</div>
+  <h1>16 trades for Edmonton<em>.</em></h1>
+  <p class="sub">Waste-to-Energy Boiler Installation, North London</p>
+  <div class="meta">
+    <div><span>Prepared for</span><b>Atlantic Projects Company</b></div>
+    <div><span>CC</span><b>David Nolan, Project Manager</b></div>
+    <div><span>Prepared by</span><b>Stephen Brauner, Director</b></div>
+    <div><span>Date</span><b>26 November 2026</b></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat hl"><b>16</b><span>Trades</span></div>
+    <div class="stat"><b>£4,000</b><span>Flat fee per worker</span></div>
+    <div class="stat"><b>£64,000</b><span>Total fixed cost</span></div>
+    <div class="stat hl"><b>6 months</b><span>Free replacements</span></div>
+  </div>
+
+  <section class="s" id="requirement">
+    <div class="eyebrow">01 · The requirement</div>
+    <h2>A fixed-cost route to 16 trades.</h2>
+    <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Syntech charges one flat introduction fee per worker; each worker is employed directly by APC for the duration of the project.</p>
+    <table>
+      <thead><tr><th>Trade</th><th class="r">Heads</th><th class="r">Mobilisation</th><th class="r">Fee</th></tr></thead>
+      <tbody>
+        <tr><td>FCAW/MIG Welders</td><td class="r">4</td><td class="r"><span class="chip">ASAP</span></td><td class="r">£16,000</td></tr>
+        <tr><td>Plater/Fabricators</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td></tr>
+        <tr><td>Pipe Fitters</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td></tr>
+        <tr class="tot"><td>Total</td><td class="r">16</td><td></td><td class="r red">£64,000</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Site terms as advised by APC: 11 days on / 3 off, days and nights · travel paid on mobilisation and once a month · all workers PAYE and directly employed by APC, as per the site agreement.</p>
+  </section>
+
+  <section class="s" id="fees">
+    <div class="eyebrow">02 · Fees</div>
+    <h2>One fee. No hourly charges.</h2>
+    <div class="opts">
+      <div class="opt a"><span class="tag">Recommended</span>
+        <h3>Option A · Flat fee</h3>
+        <div class="price"><b>£4,000</b><span>per worker, one-off</span></div>
+        <ul>
+          <li>One fee per worker, regardless of hours, shift pattern, overtime or how long the project runs</li>
+          <li>No hourly charges, no timesheet reconciliation, no ongoing invoicing</li>
+          <li>Contingent: no fee unless a worker mobilises on site</li>
+          <li>Free replacements for 6 months included</li>
+        </ul>
+      </div>
+      <div class="opt b">
+        <h3>Option B · Hourly fee</h3>
+        <div class="price"><b>£5</b><span>for every hour worked</span></div>
+        <ul>
+          <li>Open-ended: rises with every extra hour, night shift and week the project runs</li>
+          <li>Weekly invoices against approved timesheets, in line with APC’s Friday–Thursday pay week</li>
+          <li>Free replacements not included</li>
+        </ul>
+      </div>
+    </div>
+    <table class="cmp">
+      <thead><tr><th>Total cost to APC</th><th class="r">Option A · Flat</th><th class="r">Option B · Hourly</th></tr></thead>
+      <tbody>
+        <tr><td>Actual start dates, to end of May 2027</td><td class="r red"><b>£64,000</b></td><td class="r">£70,400</td></tr>
+        <tr><td>All 16 for the full 26 weeks</td><td class="r red"><b>£64,000</b></td><td class="r">£83,200</td></tr>
+      </tbody>
+    </table>
+    <div class="save"><b>£6,400 – £19,200+</b><span>Minimum saving to APC with Option A, before any hours above 40 a week on the 11/3 rota are counted.</span></div>
+    <p class="note">Option B based on £5 per hour and a 40-hour week. Typical UK agency fees are 15–30% of salary for permanent hires (c. £7,140–£14,280 per worker on 6 months of APC earnings), with free replacement or rebate usually limited to 4–12 weeks (Nigel Wright UK fees FAQ; Workers Direct, UK Recruitment Agency Costs 2026).</p>
+  </section>
+
+  <section class="s" id="guarantee">
+    <div class="eyebrow">03 · Free replacement guarantee</div>
+    <h2>Covered for 6 months.</h2>
+    <div class="guar">
+      <div class="big"><b>6</b><span>months of free replacements in every £4,000 fee</span></div>
+      <div>
+        <p>If a worker introduced by Syntech leaves, or is released by APC for reasons other than those excluded below, within 6 months of their first day on site, Syntech will source and supply a replacement free of charge.</p>
+        <div class="conds">
+          <div><b>Payment condition</b><span>Applies where the invoice for that worker has been paid in full within the agreed payment terms.</span></div>
+          <div><b>Period</b><span>A replacement worker is covered for the remainder of the original 6-month period, not a new 6 months.</span></div>
+          <div><b>No cap</b><span>No limit on the number of replacements within the 6-month period.</span></div>
+          <div><b>Exclusions</b><span>Does not apply where a worker is released through redundancy, demobilisation or the end of the project, or where the role changes materially.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="terms">
+    <div class="cols">
+      <div>
+        <div class="eyebrow">04 · Commercial terms</div>
+        <h3 style="margin-top:10px">Simple terms.</h3>
+        <table class="terms"><tbody>
+          <tr><td>Fee</td><td>Option A (recommended): £4,000 flat per worker</td></tr>
+          <tr><td>Invoicing</td><td>On the worker’s first day on site</td></tr>
+          <tr><td>Payment terms</td><td>30 days from invoice</td></tr>
+          <tr><td>Replacements</td><td>Free for 6 months from each worker’s start date, conditional on payment within terms</td></tr>
+          <tr><td>Basis</td><td>Contingent: no fee unless a worker mobilises</td></tr>
+          <tr><td>VAT</td><td>Fees exclude VAT</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <div class="eyebrow">05 · With every CV</div>
+        <h3 style="margin-top:10px">Site-ready paperwork.</h3>
+        <ul class="ticks">
+          <li>Up-to-date CV and any training certificates</li>
+          <li>Trade certificates (welders exempt, as a weld test is required on site)</li>
+          <li>CCNSG Safety Passport, where held (APC can arrange if required)</li>
+          <li>UK/Irish passport and UK right to work share code (if applicable)</li>
+          <li>Home address, email and contact number</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="eyebrow">06 · Next steps</div>
+    <h2>From signature to site.</h2>
+    <div class="steps3">
+      <div><em>01</em><b>Sign</b><span>APC signs below.</span></div>
+      <div><em>02</em><b>Welder CVs</b><span>Syntech begins submitting welder CVs immediately for the ASAP requirement.</span></div>
+      <div><em>03</em><b>4 January</b><span>Plater/fabricator and pipe fitter CVs follow for the 4 January mobilisation.</span></div>
+    </div>
+  </section>
 </div>
+
+<div class="signwrap" id="sign"><div class="wrap">
+  <div class="eyebrow">Agreement · Electronic signature</div>
+  <h2 class="mont" style="font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:10px 0 8px;font-weight:800">Sign the proposal</h2>
+  <p class="lead" style="font-size:16px">By signing, both parties agree to the fee structure, free replacement guarantee and commercial terms above for the supply of 16 trades to the Edmonton Waste-to-Energy Boiler Installation.</p>
+  <div class="parties">
+    <div class="card syn">
+      <div class="who">Signed for Syntech Recruitment</div>
+      <h3>Syntech Recruitment Limited</h3>
+      <div class="fld"><span>Signature</span><div><span class="sigtxt">Stephen Brauner</span></div></div>
+      <div class="fld"><span>Name</span><div>Stephen Brauner</div></div>
+      <div class="fld"><span>Position</span><div>Director</div></div>
+      <div class="fld"><span>Date</span><div>26 November 2026</div></div>
+    </div>
+    <div class="card apc" id="apc"><p class="muted">Loading…</p></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">
+  <span><b>Syntech Recruitment</b> · 22-24 Park Street, Camberley GU15 3PL · 01276 405 870</span>
+  <span class="vfy"><a href="proposal.pdf" download="Syntech-Trades-Supply-Proposal.pdf" style="color:#fff">Download as PDF</a><span>·</span><span>Check a copy is unchanged:</span><label>Verify a PDF<input type="file" accept="application/pdf" id="vfile" hidden></label><span id="vres"></span></span>
+</div></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
 <script src="sign.js"></script>
