@@ -46,6 +46,11 @@ button,input,textarea{font:inherit;color:inherit}
 .stat{background:#fff;border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.10);border-top:4px solid var(--k)}
 .stat.hl{border-top-color:var(--red)}
 .stat b{display:block;font:800 30px Montserrat,sans-serif;letter-spacing:-.02em}
+.paysplit{margin-top:16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--k);color:#fff;border-radius:16px;padding:18px 24px;border-left:6px solid var(--red)}
+.paysplit b{font:800 18px Montserrat,sans-serif}
+.paysplit .pp{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.paysplit .pp span{background:#1E1E1E;border:1px solid #333;border-radius:10px;padding:8px 14px;font-size:14px;color:#E4E4E0}
+.paysplit .pp span strong{color:#fff}
 .stat span{font:700 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 
 /* sections */
@@ -172,6 +177,7 @@ footer b{color:#fff}
     <div class="stat"><b>£64,000</b><span>Total fixed cost</span></div>
     <div class="stat hl"><b>6 months</b><span>Free replacements</span></div>
   </div>
+  <div class="paysplit"><b>Payment split 50/50</b><div class="pp"><span><strong>£32,000</strong> by end of January</span><span><strong>£32,000</strong> by end of February</span></div></div>
 
   <section class="s" id="requirement">
     <div class="eyebrow">01 · The requirement</div>
@@ -306,6 +312,6 @@ footer b{color:#fff}
 
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-<script src="sign.js?v=5"></script>
+<script src="sign.js?v=6"></script>
 </body>
 </html>
