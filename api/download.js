@@ -1,7 +1,6 @@
-import { access, sb, signedRecord, fail, asset, BUCKET } from './_lib.js';
+import { sb, signedRecord, fail, asset, BUCKET } from './_lib.js';
 // GET -> the sealed signed PDF if signed, otherwise the proposal as issued.
 export default async function handler(req, res) {
-  if (!access(req)) return fail(res, 401, 'locked');
   const s = await signedRecord(); let buf, name = 'Syntech-Trades-Supply-Proposal.pdf';
   if (s && s.status === 'signed') {
     const { data, error } = await sb().storage.from(BUCKET).download(s.file_path);

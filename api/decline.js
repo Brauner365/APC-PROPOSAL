@@ -1,8 +1,8 @@
-import { access, sb, readJson, send, fail, logEvent, signedRecord, mail, notifyList, PROPOSAL_ID } from './_lib.js';
+import { sb, readJson, send, fail, logEvent, signedRecord, mail, notifyList, PROPOSAL_ID } from './_lib.js';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return fail(res, 405, 'method');
-  const a = access(req); if (!a) return fail(res, 401, 'locked');
-  const { reason, name } = await readJson(req);
+  const { reason, name, email } = await readJson(req);
+  const a = { email: String(email || '').trim().toLowerCase().slice(0, 200) || 'not given' };
   const r = String(reason || '').trim().slice(0, 1000); if (!r) return fail(res, 400, 'reason', 'Say why you’re declining so Syntech can fix it.');
   if (await signedRecord()) return fail(res, 409, 'already', 'This proposal has already been completed.');
   const at = new Date().toISOString();

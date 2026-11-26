@@ -77,7 +77,7 @@ export async function sealProposal(sig) {
   row('Signed at', london(sig.at));
   row('Signature method', sig.method === 'draw' ? 'Drawn by hand on screen' : 'Typed');
   row('Initials adopted', sig.initials);
-  row('Signer authentication', `Access code issued by Syntech; work email ${sig.accessEmail}`);
+  row('Signed via', 'Syntech secure proposal link; name, position and work email entered by the signer');
   row('Consent to electronic records', sig.consentAt ? london(sig.consentAt) : 'Given before signing');
   row('Confirmation given', 'I have read this document and agree to sign it electronically, and I confirm I am authorised to sign on behalf of Atlantic Projects Company. My electronic signature is legally binding.');
   row('Read to the end', sig.readToEnd ? 'Yes, all 7 pages were scrolled through before signing' : 'Not recorded');

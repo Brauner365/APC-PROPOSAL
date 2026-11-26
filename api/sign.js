@@ -1,10 +1,11 @@
-import { access, sb, readJson, send, fail, ipOf, uaOf, logEvent, signedRecord, mail, notifyList, PROPOSAL_ID, BUCKET } from './_lib.js';
+import { sb, readJson, send, fail, ipOf, uaOf, logEvent, signedRecord, mail, notifyList, PROPOSAL_ID, BUCKET } from './_lib.js';
 import { sealProposal, london } from './_seal.js';
-// POST {name, position, method:'type'|'draw', drawn?, consent:true, readToEnd, tz} -> seals and stores the signed proposal.
+// POST {name, position, email, method:'type'|'draw', drawn?, consent:true, readToEnd, tz} -> seals and stores the signed proposal.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return fail(res, 405, 'method');
-  const a = access(req); if (!a) return fail(res, 401, 'locked');
   const b = await readJson(req);
+  const a = { email: String(b.email || '').trim().toLowerCase().slice(0, 200) };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email)) return fail(res, 400, 'email', 'Enter your work email.');
   const name = String(b.name || '').trim().slice(0, 80), position = String(b.position || '').trim().slice(0, 80);
   if (name.length < 3 || !/\s/.test(name)) return fail(res, 400, 'name', 'Type your full name.');
   if (!position) return fail(res, 400, 'position', 'Add your position.');
@@ -17,9 +18,9 @@ export default async function handler(req, res) {
   const db = sb(), at = new Date().toISOString(), ip = ipOf(req), ua = uaOf(req);
   const initials = name.split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
   const { data: evs } = await db.from('apc_events').select('type,by_email,note,ip,at').eq('proposal_id', PROPOSAL_ID).order('at');
-  const events = [...(evs || []).filter(e => e.type !== 'auth failed').map(e => ({ at: e.at, type: e.type, by: e.by_email, note: e.note, ip: e.ip })),
+  const events = [...(evs || []).filter(e => e.type === 'opened' || e.type === 'consented').slice(-2).map(e => ({ at: e.at, type: e.type, by: e.by_email || a.email, note: e.note, ip: e.ip })),
     { at, type: 'signed', by: a.email, note: `${method === 'draw' ? 'Drawn' : 'Typed'} signature by ${name}`, ip }];
-  const consentAt = [...events].reverse().find(e => e.type === 'consented' && e.by === a.email)?.at;
+  const consentAt = [...events].reverse().find(e => e.type === 'consented')?.at;
   const sig = { name, position, email: a.email, accessEmail: a.email, method, drawn: b.drawn, initials, at, ip, ua, tz: String(b.tz || '').slice(0, 60), readToEnd: !!b.readToEnd, consentAt, events };
 
   const { bytes, originalHash, finalHash } = await sealProposal(sig);

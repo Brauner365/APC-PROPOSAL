@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:SynSig;src:url(/caveat.ttf) format("truetype");font-weight:700}
 :root{--red:#E8302A;--btn:#CC2A24;--ink:#141414;--mut:#5A5A57;--line:#E2E2DF;--soft:#F4F4F3;--navy:#1B2A6B;--ok:#1D6B3A;--okb:#E7F4EC}
-*{box-sizing:border-box}html,body{margin:0}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
 body{font:15px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#EDEDEA}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -70,24 +70,18 @@ canvas{width:100%;height:130px;border:1.5px dashed #D9A900;background:#FFF9DC;bo
 const app = document.getElementById('app'), $ = s => app.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = iso => new Date(iso).toLocaleString('en-GB', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
-const st = {status:null, err:'', method:'type', name:'', position:'', img:null, read:false, consent:false, consented:false, declining:false, reason:'', busy:false};
+const st = {status:null, err:'', method:'type', name:'', position:'', email:'', img:null, read:false, consent:false, consented:false, declining:false, reason:'', busy:false};
 const api = async (url, body, raw) => { const r = await fetch(url, {method:'POST', credentials:'same-origin', headers:raw ? {'content-type':'application/pdf'} : {'content-type':'application/json'}, body:raw ? body : JSON.stringify(body || {})}); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.message || 'Something went wrong. Please try again.'); return j; };
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
-const adopted = () => st.name.trim().split(/\s+/).length > 1 && st.position.trim() && (st.method === 'type' || !!st.img);
+const adopted = () => st.name.trim().split(/\s+/).length > 1 && st.position.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email.trim()) && (st.method === 'type' || !!st.img);
 const canSign = () => adopted() && st.read && st.consent && !st.busy;
 
-async function load() { st.status = await (await fetch('/api/status', {credentials:'same-origin', cache:'no-store'})).json(); if (st.status.consented) st.consented = true; render(); }
-
-function lockView() {
-  return `<div class="lock"><form class="card" id="unlock">
-    <h1>Your proposal from Syntech</h1>
-    <p class="muted" style="margin:0">Enter your work email and the access code Syntech gave you to open the proposal.</p>
-    <label class="f">Work email<input id="em" type="email" autocomplete="email" required></label>
-    <label class="f">Access code<input id="code" autocomplete="one-time-code" required></label>
-    ${st.err ? `<div class="err" role="alert">${esc(st.err)}</div>` : ''}
-    <button class="btn" type="submit">Open proposal</button>
-    <p class="small muted" style="margin:0">Don’t have a code? Call Syntech on 01276 405 870.</p></form></div>`;
+async function load() {
+  try { const r = await fetch('/api/status', {cache:'no-store'}); if (!r.ok) throw new Error('status ' + r.status); st.status = await r.json(); }
+  catch (e) { app.innerHTML = `<div style="max-width:640px;margin:60px auto;padding:24px;background:#fff;border-radius:14px"><h2 style="margin:0 0 8px;font:800 20px Montserrat,Inter,sans-serif">The proposal couldn’t load</h2><p style="margin:0;color:#5A5A57">The signing service didn’t answer (${esc(e.message)}). Please call Syntech on 01276 405 870.</p></div>`; return; }
+  render();
 }
+
 function pagesHtml() { return `<div class="pages">${[1,2,3,4,5,6,7].map(n => `<img src="/api/page?n=${n}" alt="Proposal page ${n} of 7" loading="${n < 3 ? 'eager' : 'lazy'}" width="1240" height="1754" ${n === 7 ? 'id="last"' : ''}>`).join('')}</div>`; }
 function step(ok, n, t, k) { return `<div class="${ok ? 'ok' : ''}" data-step="${k}"><i>${ok ? '✓' : n}</i>${t}</div>`; }
 
@@ -112,6 +106,7 @@ function sideView() {
     <h3>1. Adopt your signature</h3>
     <div class="seg" role="group" aria-label="Signature method"><button type="button" data-act="method" data-v="type" aria-pressed="${st.method === 'type'}">Type</button><button type="button" data-act="method" data-v="draw" aria-pressed="${st.method === 'draw'}">Draw</button></div>
     <label class="f">Your full name<input data-bind="name" autocomplete="name" value="${esc(st.name)}" placeholder="First and last name"></label>
+    <label class="f">Work email<input data-bind="email" type="email" autocomplete="email" value="${esc(st.email)}" placeholder="you@company.com"></label>
     <label class="f">Position<input data-bind="position" autocomplete="organization-title" value="${esc(st.position)}" placeholder="e.g. Project Manager"></label>
     ${st.method === 'type'
       ? `<div class="preview"><span class="sf" data-preview>${esc(st.name.trim() || 'Your signature')}</span><span class="small muted">Initials: <b data-ini>${esc(initials(st.name) || '–')}</b></span></div>`
@@ -123,20 +118,21 @@ function sideView() {
     ${st.err ? `<div class="err" role="alert">${esc(st.err)}</div>` : ''}
     <button class="btn" data-act="sign" style="min-height:52px" ${canSign() ? '' : 'disabled'}>${st.busy ? 'Signing and sealing…' : 'Finish and sign'}</button>
     <button class="link" data-act="decline-open">Decline to sign</button>${declineBox()}
-    <div class="note"><span>🔒</span><span>Signing as ${esc(st.status.email)}. We record your name, email, IP address, device, time zone and the time of every step, and fingerprint the signed copy so any later change shows.</span></div></aside>`;
+    <div class="note"><span>🔒</span><span>We record your name, email, IP address, device, time zone and the time of every step, and fingerprint the signed copy so any later change shows.</span></div></aside>`;
 }
 function declineBox() {
   if (!st.declining) return '';
   return `<div class="gate"><b>Decline to sign</b><p class="small muted" style="margin:0">Syntech will be told straight away. You can’t sign this copy afterwards.</p>
+    <label class="f">Your email<input data-bind="email" type="email" value="${esc(st.email)}"></label>
     <label class="f">Reason<textarea data-bind="reason" rows="3" placeholder="e.g. We need to discuss the fee">${esc(st.reason)}</textarea></label>
     <div style="display:flex;gap:8px"><button class="btn" data-act="decline">Decline</button><button class="btn light" data-act="decline-cancel">Cancel</button></div></div>`;
 }
 
 function render() {
   const s = st.status;
-  document.getElementById('dl').hidden = !(s && s.unlocked);
-  document.getElementById('vfy').hidden = !(s && s.unlocked);
-  if (!s || !s.unlocked) { app.innerHTML = lockView(); bindUnlock(); return; }
+  document.getElementById('dl').hidden = !s;
+  document.getElementById('vfy').hidden = !s;
+  if (!s) return;
   const keep = app.querySelector('.pages');
   if (!keep) app.innerHTML = `<main class="wrap">${pagesHtml()}<div id="sidebox"></div></main>`;
   document.getElementById('sidebox').innerHTML = sideView();
@@ -149,12 +145,6 @@ function refresh() {
   const set = (k, ok, n) => { const el = $(`[data-step="${k}"]`); if (el) { el.classList.toggle('ok', !!ok); el.querySelector('i').textContent = ok ? '✓' : n; } };
   set('sig', adopted(), 1); set('read', st.read, 2); set('agree', st.consent, 3);
   const rn = $('[data-readnote]'); if (rn) rn.textContent = st.read ? 'Done. You’ve reached the end.' : 'Scroll to the signature page (page 7) to continue.';
-}
-function bindUnlock() {
-  const f = document.getElementById('unlock'); if (!f) return;
-  f.onsubmit = async ev => { ev.preventDefault(); st.err = ''; const btn = f.querySelector('button'); btn.disabled = true;
-    try { await api('/api/unlock', {email:document.getElementById('em').value, code:document.getElementById('code').value}); await load(); }
-    catch (e) { st.err = e.message; render(); } };
 }
 let obs;
 function observeEnd() {
@@ -181,11 +171,11 @@ app.addEventListener('click', async ev => {
   if (a === 'decline-open') { st.declining = true; render(); }
   if (a === 'decline-cancel') { st.declining = false; render(); }
   if (a === 'consent') { t.disabled = true; try { await api('/api/consent'); st.consented = true; st.err = ''; } catch (e) { st.err = e.message; } render(); }
-  if (a === 'decline') { t.disabled = true; try { await api('/api/decline', {reason:st.reason, name:st.name}); st.declining = false; await load(); } catch (e) { st.err = e.message; render(); } }
+  if (a === 'decline') { t.disabled = true; try { await api('/api/decline', {reason:st.reason, name:st.name, email:st.email}); st.declining = false; await load(); } catch (e) { st.err = e.message; render(); } }
   if (a === 'sign') {
     if (!canSign()) return; st.busy = true; st.err = ''; refresh(); t.textContent = 'Signing and sealing…';
     let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
-    try { await api('/api/sign', {name:st.name, position:st.position, method:st.method, drawn:st.method === 'draw' ? st.img : null, consent:st.consent, readToEnd:st.read, tz}); st.busy = false; await load(); scrollTo(0, 0); }
+    try { await api('/api/sign', {name:st.name, position:st.position, email:st.email, method:st.method, drawn:st.method === 'draw' ? st.img : null, consent:st.consent, readToEnd:st.read, tz}); st.busy = false; await load(); scrollTo(0, 0); }
     catch (e) { st.busy = false; st.err = e.message; render(); }
   }
 });
