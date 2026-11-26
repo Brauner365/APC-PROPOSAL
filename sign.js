@@ -23,7 +23,7 @@ async function load() {
   render();
 }
 
-function pagesHtml() { return `<div class="pages">${[1,2,3,4,5,6,7].map(n => `<img src="pages/p-${n}.png" alt="Proposal page ${n} of 7" loading="${n < 3 ? 'eager' : 'lazy'}" width="1240" height="1754" ${n === 7 ? 'id="last"' : ''}>`).join('')}</div>`; }
+function pagesHtml() { return `<div class="pages">${[1,2,3].map(n => `<img src="pages/p-${n}.png" alt="Proposal page ${n} of 3" loading="${n < 3 ? 'eager' : 'lazy'}" width="1240" height="1754" ${n === 3 ? 'id="last"' : ''}>`).join('')}</div>`; }
 function step(ok, n, t, k) { return `<div class="${ok ? 'ok' : ''}" data-step="${k}"><i>${ok ? '✓' : n}</i>${t}</div>`; }
 function sideView() {
   const s = st.status;
@@ -52,7 +52,7 @@ function sideView() {
       ? `<div class="preview"><span class="sf" data-preview>${esc(st.name.trim() || 'Your signature')}</span><span class="small muted">Initials: <b data-ini>${esc(initials(st.name) || '–')}</b></span></div>`
       : `<canvas width="700" height="200" aria-label="Draw your signature with your finger or mouse"></canvas><button class="link" data-act="clear" style="align-self:flex-end">Clear</button>`}
     <h3>2. Read the proposal</h3>
-    <p class="small muted" style="margin:0" data-readnote>${st.read ? 'Done. You’ve reached the end.' : 'Scroll to the signature page (page 7) to continue.'}</p>
+    <p class="small muted" style="margin:0" data-readnote>${st.read ? 'Done. You’ve reached the end.' : 'Scroll to the signature page (page 3) to continue.'}</p>
     <h3>3. Agree and finish</h3>
     <label class="check"><input type="checkbox" data-bind="consent" ${st.consent ? 'checked' : ''}><span>I have read this document and agree to sign it electronically, and I confirm I’m authorised to sign on behalf of Atlantic Projects Company. My electronic signature is legally binding.</span></label>
     ${st.err ? `<div class="err" role="alert">${esc(st.err)}</div>` : ''}
@@ -79,7 +79,7 @@ function refresh() {
   const i = $('[data-ini]'); if (i) i.textContent = initials(st.name) || '–';
   const set = (k, ok, n) => { const el = $(`[data-step="${k}"]`); if (el) { el.classList.toggle('ok', !!ok); el.querySelector('i').textContent = ok ? '✓' : n; } };
   set('sig', adopted(), 1); set('read', st.read, 2); set('agree', st.consent, 3);
-  const rn = $('[data-readnote]'); if (rn) rn.textContent = st.read ? 'Done. You’ve reached the end.' : 'Scroll to the signature page (page 7) to continue.';
+  const rn = $('[data-readnote]'); if (rn) rn.textContent = st.read ? 'Done. You’ve reached the end.' : 'Scroll to the signature page (page 3) to continue.';
 }
 let obs;
 function observeEnd() {
@@ -100,7 +100,7 @@ function initCanvas() {
 }
 const saveBlob = (blob, name) => { const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); };
 
-/* ---------- sealing (same layout as the measured page 7 boxes) ---------- */
+/* ---------- sealing (same layout as the measured signature-page boxes) ---------- */
 const PH = 841.92;
 const BOX = {sig:[312,271.5,544.5,316.5], name:[312,345.0,544.5,370.5], pos:[312,399.0,544.5,424.5], date:[312,453.7,544.5,479.2], ini:[312,507.7,385.5,533.2]};
 const london = iso => new Date(iso).toLocaleString('en-GB', {timeZone:'Europe/London', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', timeZoneName:'short'});
@@ -113,7 +113,7 @@ async function seal(sig) {
   const doc = await PDFDocument.load(orig); doc.registerFontkit(fontkit);
   const script = await doc.embedFont(ttf, {subset:true}), F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold);
   const navy = rgb(27/255, 42/255, 107/255), ink = rgb(.07,.07,.07), grey = rgb(.37,.37,.35), line = rgb(.6,.6,.59), red = rgb(232/255,48/255,42/255), white = rgb(1,1,1);
-  const pages = doc.getPages(), p7 = pages[6];
+  const pages = doc.getPages(), p7 = pages[pages.length - 1];
   const fit = (f, t, max, s) => { while (s > 6 && f.widthOfTextAtSize(t, s) > max) s -= .5; return s; };
   const blank = ([x0, t, x1, b], under = true) => { p7.drawRectangle({x:x0-2, y:PH-b-2, width:x1-x0+4, height:b-t+4, color:white}); if (under) p7.drawLine({start:{x:x0, y:PH-b}, end:{x:x0+232.5, y:PH-b}, thickness:.75, color:line}); };
   blank(BOX.sig); const [sx0, st0, sx1, sb] = BOX.sig;
@@ -125,7 +125,7 @@ async function seal(sig) {
   blank(BOX.ini, false); p7.drawLine({start:{x:BOX.ini[0], y:PH-BOX.ini[3]}, end:{x:BOX.ini[2], y:PH-BOX.ini[3]}, thickness:.75, color:line});
   p7.drawText(ini, {x:BOX.ini[0]+2, y:PH-BOX.ini[3]+4, size:18, font:script, color:navy});
   // initials on every inner page: small, bottom right, above the footer rule
-  for (let i = 1; i < pages.length; i++) {
+  for (let i = 0; i < pages.length; i++) {
     const w = script.widthOfTextAtSize(ini, 13), lab = 'Initials', lw = F.widthOfTextAtSize(lab, 6);
     pages[i].drawText(ini, {x:544.5 - w, y:PH - 800, size:13, font:script, color:navy});
     pages[i].drawText(lab, {x:544.5 - w - lw - 5, y:PH - 799, size:6, font:F, color:grey});
@@ -140,14 +140,14 @@ async function seal(sig) {
   page.drawText('Trades Supply Proposal - Atlantic Projects Company - Edmonton Waste-to-Energy Boiler Installation', {x:M, y, size:9, font:F, color:grey}); y -= 28;
   const wrap = (t, max, f, s) => { const out = []; let ln = ''; const words = clean(t).split(' ').flatMap(w => { if (f.widthOfTextAtSize(w, s) <= max) return [w]; const parts = []; let cur = ''; for (const ch of w) { if (f.widthOfTextAtSize(cur + ch, s) > max) { parts.push(cur); cur = ch; } else cur += ch; } return [...parts, cur]; }); for (const w of words) { const tr = ln ? ln + ' ' + w : w; if (f.widthOfTextAtSize(tr, s) > max && ln) { out.push(ln); ln = w; } else ln = tr; } out.push(ln); return out; };
   const row = (k, v) => { const ls = wrap(v, W-2*M-165, F, 9.5); if (y - ls.length*13 < 60) { page = doc.addPage([W, PH]); y = PH - M; } page.drawText(clean(k), {x:M, y, size:9.5, font:FB, color:ink}); ls.forEach((l, i) => page.drawText(l, {x:M+165, y:y-i*13, size:9.5, font:F, color:ink})); y -= ls.length*13 + 7; };
-  row('Document', 'Syntech Recruitment - Trades Supply Proposal (7 pages)'); row('Reference', PID);
+  row('Document', 'Syntech Recruitment - Trades Supply Proposal (3 pages)'); row('Reference', PID);
   row('Document fingerprint', `SHA-256 of the proposal as issued: ${originalHash}`);
   row('Signed for the client', 'Atlantic Projects Company'); row('Signed by', `${sig.name}, ${sig.position} <${sig.email}>`);
   row('Signed at', london(sig.at)); row('Signature method', sig.method === 'draw' ? 'Drawn by hand on screen' : 'Typed'); row('Initials adopted', sig.initials);
   row('Signed via', 'Syntech secure proposal link; name, position and work email entered by the signer');
   row('Consent to electronic records', sig.consentAt ? london(sig.consentAt) : 'Given before signing');
   row('Confirmation given', 'I have read this document and agree to sign it electronically, and I confirm I am authorised to sign on behalf of Atlantic Projects Company. My electronic signature is legally binding.');
-  row('Read to the end', 'Yes, all 7 pages were scrolled through before signing');
+  row('Read to the end', 'Yes, all 3 pages were scrolled through before signing');
   row('IP address', sig.ip || 'Recorded by Syntech'); row('Device', sig.ua); row('Signer time zone', sig.tz || 'Not recorded');
   row('Signed for Syntech Recruitment', 'Stephen Brauner, Director - typed signature applied 26 November 2026');
   y -= 8; page.drawText('Events', {x:M, y, size:12, font:FB, color:ink}); y -= 18;
