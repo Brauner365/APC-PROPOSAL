@@ -23,7 +23,7 @@ async function load() {
   render();
 }
 
-function pagesHtml() { return `<div class="pages">${[1,2,3,4,5,6,7].map(n => `<img src="pages/p-${n}.png" alt="Proposal page ${n} of 7" loading="${n < 3 ? 'eager' : 'lazy'}" width="1075" height="1521" ${n === 7 ? 'id="last"' : ''}>`).join('')}</div>`; }
+function pagesHtml() { return `<div class="pages">${[1,2,3,4,5,6,7].map(n => `<img src="pages/p-${n}.png" alt="Proposal page ${n} of 7" loading="${n < 3 ? 'eager' : 'lazy'}" width="1240" height="1754" ${n === 7 ? 'id="last"' : ''}>`).join('')}</div>`; }
 function step(ok, n, t, k) { return `<div class="${ok ? 'ok' : ''}" data-step="${k}"><i>${ok ? '✓' : n}</i>${t}</div>`; }
 function sideView() {
   const s = st.status;
@@ -102,8 +102,7 @@ const saveBlob = (blob, name) => { const a = document.createElement('a'), u = UR
 
 /* ---------- sealing (same layout as the measured page 7 boxes) ---------- */
 const PH = 841.92;
-const BOX = {sig:[312,271.5,544.5,317.2], name:[312,345.7,544.5,368.2], pos:[312,396.7,544.5,420.0], date:[312,448.5,544.5,471.0], ini:[312,500.2,385.5,522.7]};
-const PAGE_INI = [512.2,783.0,565.5,821.2];
+const BOX = {sig:[312,271.5,544.5,316.5], name:[312,345.0,544.5,370.5], pos:[312,399.0,544.5,424.5], date:[312,453.7,544.5,479.2], ini:[312,507.7,385.5,533.2]};
 const london = iso => new Date(iso).toLocaleString('en-GB', {timeZone:'Europe/London', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', timeZoneName:'short'});
 const day = iso => new Date(iso).toLocaleDateString('en-GB', {timeZone:'Europe/London', day:'numeric', month:'long', year:'numeric'});
 const clean = s => String(s ?? '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E£]/g, '');
@@ -125,10 +124,11 @@ async function seal(sig) {
   const ini = clean(sig.initials);
   blank(BOX.ini, false); p7.drawLine({start:{x:BOX.ini[0], y:PH-BOX.ini[3]}, end:{x:BOX.ini[2], y:PH-BOX.ini[3]}, thickness:.75, color:line});
   p7.drawText(ini, {x:BOX.ini[0]+2, y:PH-BOX.ini[3]+4, size:18, font:script, color:navy});
-  for (let i = 1; i < pages.length; i++) { const [x0,t,x1,b] = PAGE_INI;
-    pages[i].drawRectangle({x:x0-2, y:PH-b-2, width:x1-x0+4, height:b-t+4, color:white});
-    pages[i].drawRectangle({x:x0, y:PH-b, width:x1-x0, height:b-t, borderColor:line, borderWidth:.6});
-    pages[i].drawText(ini, {x:x0+(x1-x0-script.widthOfTextAtSize(ini, 17))/2, y:PH-b+11, size:17, font:script, color:navy});
+  // initials on every inner page: small, bottom right, above the footer rule
+  for (let i = 1; i < pages.length; i++) {
+    const w = script.widthOfTextAtSize(ini, 13), lab = 'Initials', lw = F.widthOfTextAtSize(lab, 6);
+    pages[i].drawText(ini, {x:544.5 - w, y:PH - 800, size:13, font:script, color:navy});
+    pages[i].drawText(lab, {x:544.5 - w - lw - 5, y:PH - 799, size:6, font:F, color:grey});
     pages[i].drawText(`Signed electronically - ${PID}`, {x:51, y:12, size:6.5, font:F, color:grey}); }
   // audit certificate
   const W = 595.28, M = 51; let page = doc.addPage([W, PH]), y;
