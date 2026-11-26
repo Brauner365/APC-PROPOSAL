@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Trades Supply Proposal · Syntech Recruitment</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:SynSig;src:url(caveat.ttf) format("truetype");font-weight:700}
+:root{--red:#E8302A;--btn:#CC2A24;--ink:#141414;--mut:#5A5A57;--line:#E2E2DF;--soft:#F4F4F3;--navy:#1B2A6B;--ok:#1D6B3A;--okb:#E7F4EC}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+body{font:15px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#EDEDEA}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:#0B0B0B;color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;height:62px;border-bottom:3px solid var(--red)}
+.top img{height:62px;width:190px;object-fit:cover}
+.top .t{display:flex;flex-direction:column;line-height:1.25;min-width:0}.top .t b{font:700 15px Montserrat,Inter,sans-serif}.top .t span{font-size:12px;color:#B5B5B0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .dl{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--btn);background:var(--btn);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border-color:#555;color:#fff}.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:4px 0;color:var(--mut);font-weight:600;text-decoration:underline;cursor:pointer;align-self:flex-start}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.pages{display:flex;flex-direction:column;gap:18px}
+.pages img{width:100%;display:block;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.06),0 12px 30px rgba(0,0,0,.08)}
+.side{position:sticky;top:84px;background:#fff;border-radius:16px;box-shadow:0 2px 6px rgba(0,0,0,.05),0 12px 30px rgba(0,0,0,.08);padding:22px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 104px);overflow:auto}
+.side>*{flex-shrink:0}
+.side h2{margin:0;font:800 20px Montserrat,Inter,sans-serif}.side h3{margin:4px 0 0;font:700 14px Montserrat,Inter,sans-serif}
+.small{font-size:13px}.muted{color:var(--mut)}
+.steps{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--soft);border-radius:12px}
+.steps div{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:600}
+.steps i{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--mut)}
+.steps .ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+label.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
+label.f input,textarea{padding:10px 12px;border:1.5px solid #D4D4D0;border-radius:10px;min-height:44px;background:#fff}
+.seg{display:inline-flex;border:1.5px solid #D4D4D0;border-radius:10px;overflow:hidden;align-self:flex-start}.seg button{border:0;background:#fff;padding:0 16px;min-height:38px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:#141414;color:#fff}
+.preview{border:1.5px dashed #D9A900;background:#FFF9DC;border-radius:10px;padding:10px 14px;min-height:74px;display:flex;flex-direction:column;justify-content:center}
+.preview .sf{font:700 38px SynSig,Caveat,cursive;color:var(--navy);line-height:1.1;word-break:break-word}
+canvas{width:100%;height:130px;border:1.5px dashed #D9A900;background:#FFF9DC;border-radius:10px;touch-action:none;cursor:crosshair}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer}.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--btn);flex:none}
+.note{display:flex;gap:10px;font-size:12.5px;color:var(--mut);background:var(--soft);border-radius:10px;padding:10px 12px}
+.err{background:#FDECEB;color:#8E1A16;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.gate{display:flex;flex-direction:column;gap:10px;background:var(--soft);border-radius:12px;padding:14px;font-size:13.5px}
+.done{display:flex;flex-direction:column;gap:12px}
+.done .tick{width:54px;height:54px;border-radius:50%;background:var(--okb);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;word-break:break-all;background:var(--soft);padding:8px 10px;border-radius:8px}
+/* lock screen */
+.lock{min-height:calc(100vh - 62px);display:grid;place-items:center;padding:24px}
+.lock .card{width:100%;max-width:440px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:14px}
+.lock h1{margin:0;font:800 24px Montserrat,Inter,sans-serif}
+.vfy{max-width:1280px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.side{position:static;max-height:none}.top .t span{display:none}.top img{width:130px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="logo.png" alt="Syntech Recruitment">
+  <div class="t"><b>Trades Supply Proposal</b><span>Atlantic Projects Company · Edmonton Waste-to-Energy Boiler Installation</span></div>
+  <a class="btn ghost dl" id="dl" href="proposal.pdf" download="Syntech-Trades-Supply-Proposal.pdf">Download PDF</a>
+</header>
+<div id="app"></div>
+<div class="vfy" id="vfy" hidden>
+  <span><b>Verify a document:</b> check whether a copy of this proposal is unchanged.</span>
+  <label class="btn light" style="min-height:36px;font-size:13px">Choose PDF<input type="file" accept="application/pdf" id="vfile" hidden></label>
+  <span id="vres"></span>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<script src="sign.js"></script>
+</body>
+</html>

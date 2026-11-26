@@ -1,34 +1,11 @@
-# Syntech Trades Supply Proposal: sign online (Vercel)
+# Syntech: Trades Supply Proposal for Atlantic Projects Company
 
-APC opens the link, reads the 7-page proposal and signs it online. There's no login. They can type or draw their signature. The signing flow follows the Syntech Contracts Portal:
+Live at https://brauner365.github.io/APC-PROPOSAL/
 
-1. **Identify:** the signer enters their full name, position and work email.
-2. **Consent:** agree to electronic records and signatures.
-3. **Sign:** adopt a typed or drawn signature, scroll to the end, tick the authority and consent box, then press **Finish and sign**. They can decline with a reason instead.
-4. **Seal:** the server stamps the signature, name, position and date on page 7 and initials on pages 2–7. It adds an audit certificate page (IP address, device, time zone, consent, every event, and the SHA-256 fingerprint of the proposal as issued), fingerprints the sealed PDF and stores it in Supabase.
+APC reads the 7-page proposal and signs it online by typing or drawing a signature. There's no login. The browser seals the PDF: it stamps the signature on page 7 and initials on every page, and adds an audit certificate. The sealed copy is saved to Supabase (project kdorepgtvgwumdggjzqm). The signer's IP address is recorded there by the database.
 
-The proposal can only be signed once. Afterwards the link shows "Signed" with a download of the sealed copy. **Verify a document** checks any PDF against the issued and signed copies.
+- Signature record: table `apc_signatures` (one row = signed or declined; delete the row to reset a test)
+- Every step: table `apc_events`
+- Sealed PDF: storage bucket `apc-proposal`, folder `signed/`
 
-If a Resend key is set, you get an email with the signed PDF attached, and the signer gets their own copy.
-
-## Deploy
-
-1. Upload this folder to a new GitHub repo and import it into Vercel. Keep the framework preset as "Other"; no build step is needed.
-2. Add these environment variables in Vercel:
-
-| Variable | Value |
-|---|---|
-| `SUPABASE_URL` | `https://kdorepgtvgwumdggjzqm.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API → service_role key (server only) |
-| `NOTIFY_EMAIL` | where signing and decline alerts go (comma-separated) |
-| `RESEND_API_KEY` | optional: turns on the emails |
-| `MAIL_FROM` | optional: e.g. `Syntech Recruitment <proposals@syntechrecruitment.co.uk>` (domain verified in Resend) |
-| `SIGNOFF` | optional: sign-off line for the signer's email |
-
-3. Deploy, open the link and do a test signing. Clear it by deleting the row in `apc_signatures`, then send APC the link.
-
-The Supabase tables (`apc_signatures`, `apc_events`) and the private bucket (`apc-proposal`) already exist.
-
-## Changing the proposal
-
-Replace `assets/proposal.pdf` and the page images in `assets/pages/` (p-1.png to p-7.png). The signature box positions are in `api/_seal.js` (`BOX`, `PAGE_INI`). They match the current page 7 layout, so re-measure them if the layout changes. To reset a test signing, delete the row in `apc_signatures` (and the test rows in `apc_events`).
+The key in `sign.js` is Supabase's public anon key. The tables stay locked, and the page can only call the `apc_*` functions.
