@@ -42,7 +42,7 @@ button,input,textarea{font:inherit;color:inherit}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px;padding-top:22px;border-top:1px solid #2A2A2A}
 .meta span{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A8A86;margin-bottom:4px}
 .meta b{font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-34px;position:relative;z-index:2}
 .stat{background:#fff;border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.10);border-top:4px solid var(--k)}
 .stat.hl{border-top-color:var(--red)}
 .stat b{display:block;font:800 30px Montserrat,sans-serif;letter-spacing:-.02em}
@@ -146,7 +146,7 @@ footer b{color:#fff}
 @media(max-width:860px){
   .bar nav a{display:none}
   .hero .wrap{padding-top:30px}
-  .meta,.stats{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}
   .opts,.cols,.parties,.guar,.conds,.steps3,.row2{grid-template-columns:1fr}
   .guar{padding:28px;gap:16px}.guar .big b{font-size:84px}
   .opt{padding:26px}.card{padding:22px}
@@ -178,7 +178,6 @@ footer b{color:#fff}
     <div class="stat hl"><b>16</b><span>Trades</span></div>
     <div class="stat"><b>£4k–£5k</b><span>Flat fee per hire</span></div>
     <div class="stat"><b>£64k–£80k</b><span>Total fixed cost</span></div>
-    <div class="stat hl"><b>Free</b><span>Replacements on every option</span></div>
   </div>
   <div class="paysplit"><b>Flat fees paid in two halves per hire</b><div class="pp"><span><strong>£2,000 / £2,500</strong> by end of January</span><span><strong>£2,000 / £2,500</strong> by end of February</span></div></div>
 
