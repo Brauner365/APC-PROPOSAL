@@ -13,7 +13,7 @@ const rpc = async (fn, args) => { const r = await fetch(`${SB}/rest/v1/rpc/${fn}
 const hex = buf => crypto.subtle.digest('SHA-256', buf).then(b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''));
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
 const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
-const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £1,500 per worker per month, pay as you go'};
+const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £1,000 per worker per month, pay as you go'};
 const ready = () => !!st.option && st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
 
 async function load() {
