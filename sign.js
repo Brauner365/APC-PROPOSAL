@@ -14,6 +14,7 @@ const hex = buf => crypto.subtle.digest('SHA-256', buf).then(b => [...new Uint8A
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
 const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
 const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £1,000 per worker per month, pay as you go'};
+const PICK = {A:['Option A · £4,000 per hire','One fee per hire, one free replacement. Paid £2,000 end Jan + £2,000 end Feb.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £1,000 per worker, per month','Pay as you go, unlimited replacements. Invoiced monthly per worker on site.']};
 const ready = () => !!st.option && st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
 
 async function load() {
@@ -25,13 +26,13 @@ function view() {
   const s = st.status, hd = `<div class="who">Signed for the client</div><h3>Atlantic Projects Company</h3>`;
   if (s && s.status === 'signed') return `${hd}<div class="done"><div class="tick">✓</div>
     <div class="fld"><span>Signature</span><div><span class="sigtxt">${esc(s.name)}</span></div></div>
-    <p style="margin:0 0 16px">Signed by <b>${esc(s.name)}</b> on ${fmt(s.at)}.</p>
+    <p style="margin:0 0 16px">Signed by <b>${esc(s.name)}</b> on ${fmt(s.at)}.${s.option ? ` Fee option: <b>Option ${esc(s.option)}</b>.` : ''}</p>
     <button class="btn" data-act="dl-signed">Download the signed PDF</button>
     <p class="fine">Sealed copy fingerprint (SHA-256)</p><div class="mono">${esc(s.finalHash)}</div></div>`;
   if (s && s.status === 'declined') return `${hd}<p>This proposal was declined on ${fmt(s.at)}.</p><p class="muted">Reason: ${esc(s.reason)}</p><p>Syntech will be in touch. Call 01276 405 870 to talk it through.</p>`;
   return `${hd}
-    <div style="margin-bottom:16px"><div style="font-weight:600;font-size:14px;margin-bottom:8px">Fee option</div><div class="seg" role="group" aria-label="Fee option" style="margin:0">${['A','B','C'].map(k => `<button type="button" data-act="opt" data-v="${k}" aria-pressed="${st.option === k}">Option ${k}</button>`).join('')}</div>
-      <span class="muted" style="display:block;margin-top:6px;font-size:13px">${st.option ? esc(OPTS[st.option]) : 'Choose the option APC is signing for.'}</span></div>
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">Fee option <span class="muted" style="font-weight:400">(required)</span></div>
+    <div class="optpick" role="radiogroup" aria-label="Fee option">${['A','B','C'].map(k => `<label class="${st.option === k ? 'on' : ''}"><input type="radio" name="feeopt" data-bind="option" value="${k}" ${st.option === k ? 'checked' : ''}><div><b>${esc(PICK[k][0])}</b><span>${esc(PICK[k][1])}</span></div></label>`).join('')}</div>
     <div class="seg" role="group" aria-label="Signature method"><button type="button" data-act="method" data-v="type" aria-pressed="${st.method === 'type'}">Type</button><button type="button" data-act="method" data-v="draw" aria-pressed="${st.method === 'draw'}">Draw</button></div>
     ${st.method === 'type'
       ? `<div class="pad"><span class="sigtxt" data-preview>${esc(st.name.trim() || 'Your signature')}</span></div>`
@@ -49,7 +50,12 @@ function view() {
     ${st.declining ? `<div style="margin-top:8px"><label class="f">Reason for declining<textarea data-bind="reason" rows="3">${esc(st.reason)}</textarea></label>
       <button class="btn ghost" data-act="decline">Decline</button> <button class="link" data-act="decline-cancel">Cancel</button></div>` : ''}`;
 }
-function render() { box.innerHTML = view(); initCanvas(); }
+function syncCards() {
+  const done = st.status && (st.status.status === 'signed' || st.status.status === 'declined');
+  document.body.classList.toggle('locked', !!done);
+  document.querySelectorAll('.opt[data-opt]').forEach(c => { const on = c.dataset.opt === st.option; c.classList.toggle('sel', on); const b = c.querySelector('.pick'); if (b) b.textContent = on ? `Option ${c.dataset.opt} selected ✓` : `Choose Option ${c.dataset.opt}`; });
+}
+function render() { box.innerHTML = view(); initCanvas(); syncCards(); }
 function refresh() {
   const b = $('[data-act=sign]'); if (b) b.disabled = !ready();
   const p = $('[data-preview]'); if (p) p.textContent = st.name.trim() || 'Your signature';
@@ -131,6 +137,7 @@ async function seal(sig) {
 /* ---------- actions ---------- */
 box.addEventListener('input', async ev => {
   const k = ev.target.dataset.bind; if (!k) return;
+  if (k === 'option') { st.option = ev.target.value; return render(); }
   st[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value;
   if (k === 'erec' && st.erec && !st.consentAt) { st.consentAt = new Date().toISOString(); rpc('apc_event', {pid:PID, t:'consented', note:'Agreed to use electronic records and signatures'}).catch(() => {}); }
   refresh();
@@ -174,6 +181,12 @@ box.addEventListener('click', async ev => {
       document.getElementById('topsign').textContent = 'Signed ✓';
     } catch (e) { st.busy = false; st.err = /already/.test(e.message) ? 'This proposal has already been completed.' : e.message; render(); }
   }
+});
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-pick]'); if (!b) return;
+  if (st.status && (st.status.status === 'signed' || st.status.status === 'declined')) return;
+  st.option = b.dataset.pick; render();
+  document.getElementById('sign').scrollIntoView({behavior:'smooth'});
 });
 document.getElementById('vfile').onchange = async ev => {
   const f = ev.target.files[0], out = document.getElementById('vres'); if (!f) return; out.textContent = 'Checking…';

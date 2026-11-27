@@ -139,6 +139,21 @@ canvas{width:100%;height:140px;border:1.5px dashed #B9B9B5;border-radius:12px;ba
 .done .tick{width:56px;height:56px;border-radius:50%;background:var(--okb);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-bottom:12px}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;background:var(--soft);padding:10px 12px;border-radius:8px}
 
+
+/* option picking */
+.opt .pick{margin-top:22px;width:100%}
+.opt.c .pick{background:var(--k)}
+.opt.sel{outline:3px solid var(--red);outline-offset:4px}
+.opt.sel .pick{background:var(--ok)}
+.locked .opt .pick{display:none}
+.optpick{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.optpick label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #D2D2CE;border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.optpick label:hover{border-color:var(--ink)}
+.optpick input{width:20px;height:20px;margin-top:2px;accent-color:var(--red2);flex:none}
+.optpick label.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red);background:#FFF8F7}
+.optpick b{display:block;font:700 15px Montserrat,sans-serif}
+.optpick span{font-size:13.5px;color:var(--mut)}
+
 footer{background:var(--k);color:#9A9A96;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 24px}
 footer b{color:#fff}
@@ -203,7 +218,7 @@ footer b{color:#fff}
     <div class="eyebrow">02 · Fees</div>
     <h2>Three ways to buy. All covered.</h2>
     <div class="opts">
-      <div class="opt a"><span class="tag">Lowest cost</span>
+      <div class="opt a" data-opt="A"><span class="tag">Lowest cost</span>
         <h3>Option A · Flat fee</h3>
         <div class="price"><b>£4,000</b><span>per hire, one-off</span></div>
         <p class="calc">16 hires × £4,000 = £64,000</p>
@@ -213,8 +228,9 @@ footer b{color:#fff}
           <li>Contingent: no fee unless a worker mobilises on site</li>
           <li>Paid in two halves per hire: £2,000 by end of January, £2,000 by end of February</li>
         </ul>
+        <button type="button" class="btn pick" data-pick="A">Choose Option A</button>
       </div>
-      <div class="opt a"><span class="tag">Full project cover</span>
+      <div class="opt a" data-opt="B"><span class="tag">Full project cover</span>
         <h3>Option B · Full cover</h3>
         <div class="price"><b>£5,000</b><span>per hire, one-off</span></div>
         <p class="calc">16 hires × £5,000 = £80,000</p>
@@ -224,8 +240,9 @@ footer b{color:#fff}
           <li>Contingent: no fee unless a worker mobilises on site</li>
           <li>Paid in two halves per hire: £2,500 by end of January, £2,500 by end of February</li>
         </ul>
+        <button type="button" class="btn pick" data-pick="B">Choose Option B</button>
       </div>
-      <div class="opt c"><span class="tag">Pay as you go</span>
+      <div class="opt c" data-opt="C"><span class="tag">Pay as you go</span>
         <h3>Option C · Monthly</h3>
         <div class="price"><b>£1,000</b><span>per worker, per month</span></div>
         <p class="calc">16 workers × £1,000 = £16,000 a month<br>£96,000 if all 16 work the full 6 months</p>
@@ -235,6 +252,7 @@ footer b{color:#fff}
           <li>Unlimited free replacements for the whole project</li>
           <li>Invoiced monthly for each worker on site</li>
         </ul>
+        <button type="button" class="btn pick" data-pick="C">Choose Option C</button>
       </div>
     </div>
     <table class="cmp">
@@ -331,6 +349,6 @@ footer b{color:#fff}
 
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-<script src="sign.js?v=9"></script>
+<script src="sign.js?v=10"></script>
 </body>
 </html>
