@@ -67,9 +67,12 @@ tr.tot td{font-weight:800;border-bottom:0;background:var(--soft)}
 .chip{display:inline-block;font:700 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#FDECEB;color:#B8221D}.chip.k{background:#EDEDEA;color:var(--ink)}
 .note{color:var(--mut);font-size:14px;margin:14px 0 0}
 
-.opts{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .opt{border-radius:20px;padding:30px;border:1.5px solid var(--line);position:relative}
 .opt.a{background:var(--k);color:#fff;border:0}
+.opt .price span{font-size:15px}
+.opt .calc{margin:-6px 0 16px;font-size:13.5px;color:#888}
+.opt.c .tag{background:var(--k)}
 .opt .tag{position:absolute;top:-12px;left:30px;background:var(--red);color:#fff;font:700 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
 .opt h3{margin:0;font:700 14px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9A9A96}
 .opt .price{display:flex;align-items:baseline;gap:10px;margin:12px 0 18px}
@@ -173,23 +176,23 @@ footer b{color:#fff}
 <div class="wrap">
   <div class="stats">
     <div class="stat hl"><b>16</b><span>Trades</span></div>
-    <div class="stat"><b>£4,000</b><span>Flat fee per worker</span></div>
-    <div class="stat"><b>£64,000</b><span>Total fixed cost</span></div>
-    <div class="stat hl"><b>6 months</b><span>Free replacements</span></div>
+    <div class="stat"><b>£4k–£5k</b><span>Flat fee per hire</span></div>
+    <div class="stat"><b>£64k–£80k</b><span>Total fixed cost</span></div>
+    <div class="stat hl"><b>Free</b><span>Replacements on every option</span></div>
   </div>
-  <div class="paysplit"><b>£4,000 per hire, paid in two halves</b><div class="pp"><span><strong>£2,000 per hire</strong> by end of January</span><span><strong>£2,000 per hire</strong> by end of February</span></div></div>
+  <div class="paysplit"><b>Flat fees paid in two halves per hire</b><div class="pp"><span><strong>£2,000 / £2,500</strong> by end of January</span><span><strong>£2,000 / £2,500</strong> by end of February</span></div></div>
 
   <section class="s" id="requirement">
     <div class="eyebrow">01 · The requirement</div>
     <h2>A fixed-cost route to 16 trades.</h2>
-    <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Syntech is contracted to deliver across the whole project and charges one flat introduction fee per worker; each worker is employed directly by APC.</p>
+    <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Syntech is contracted to deliver across the whole project. APC chooses a flat introduction fee per hire or a monthly pay-as-you-go fee; each worker is employed directly by APC.</p>
     <table>
-      <thead><tr><th>Trade</th><th class="r">Heads</th><th class="r">Mobilisation</th><th class="r">Fee</th></tr></thead>
+      <thead><tr><th>Trade</th><th class="r">Heads</th><th class="r">Mobilisation</th><th class="r">Option A</th><th class="r">Option B</th></tr></thead>
       <tbody>
-        <tr><td>FCAW/MIG Welders</td><td class="r">4</td><td class="r"><span class="chip">ASAP</span></td><td class="r">£16,000</td></tr>
-        <tr><td>Plater/Fabricators</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td></tr>
-        <tr><td>Pipe Fitters</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td></tr>
-        <tr class="tot"><td>Total</td><td class="r">16</td><td></td><td class="r red">£64,000</td></tr>
+        <tr><td>FCAW/MIG Welders</td><td class="r">4</td><td class="r"><span class="chip">ASAP</span></td><td class="r">£16,000</td><td class="r">£20,000</td></tr>
+        <tr><td>Plater/Fabricators</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td><td class="r">£30,000</td></tr>
+        <tr><td>Pipe Fitters</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td><td class="r">£30,000</td></tr>
+        <tr class="tot"><td>Total</td><td class="r">16</td><td></td><td class="r red">£64,000</td><td class="r red">£80,000</td></tr>
       </tbody>
     </table>
     <p class="note">Site terms as advised by APC: 11 days on / 3 off, days and nights · travel paid on mobilisation and once a month · all workers PAYE and directly employed by APC, as per the site agreement.</p>
@@ -197,54 +200,67 @@ footer b{color:#fff}
 
   <section class="s" id="fees">
     <div class="eyebrow">02 · Fees</div>
-    <h2>Two options. One fixed cost.</h2>
+    <h2>Three ways to buy. All covered.</h2>
     <div class="opts">
-      <div class="opt a"><span class="tag">Recommended</span>
+      <div class="opt a"><span class="tag">Lowest cost</span>
         <h3>Option A · Flat fee</h3>
-        <div class="price"><b>£4,000</b><span>per worker, one-off</span></div>
+        <div class="price"><b>£4,000</b><span>per hire, one-off</span></div>
+        <p class="calc">16 hires × £4,000 = £64,000</p>
         <ul>
-          <li>One fee per worker, regardless of hours, shift pattern, overtime or how long the project runs</li>
-          <li>No hourly charges, no timesheet reconciliation, no ongoing invoicing</li>
+          <li>One fee per hire, regardless of hours, shift pattern, overtime or how long the project runs</li>
+          <li>One free replacement per hire, at any point on the project</li>
           <li>Contingent: no fee unless a worker mobilises on site</li>
-          <li>Free replacements for 6 months included</li>
-          <li>Syntech delivers across the whole project</li>
           <li>Paid in two halves per hire: £2,000 by end of January, £2,000 by end of February</li>
         </ul>
       </div>
-      <div class="opt b">
-        <h3>Option B · Hourly fee</h3>
-        <div class="price"><b>£13,867</b><span>per month</span></div>
-        <p class="calc" style="margin:6px 0 14px;font-size:14px;color:#666">Based on a base 40-hour week: 16 workers × 40 hrs × £5 = £3,200 a week, c. £13,867 a month</p>
+      <div class="opt a"><span class="tag">Full project cover</span>
+        <h3>Option B · Full cover</h3>
+        <div class="price"><b>£5,000</b><span>per hire, one-off</span></div>
+        <p class="calc">16 hires × £5,000 = £80,000</p>
         <ul>
-          <li>Open-ended: rises with every extra hour, night shift and week the project runs</li>
-          <li>Invoiced weekly from timesheets submitted directly by each worker</li>
-          <li>Free replacements not included</li>
+          <li>One fee per hire, regardless of hours, shift pattern, overtime or how long the project runs</li>
+          <li>Unlimited free replacements for the whole project</li>
+          <li>Contingent: no fee unless a worker mobilises on site</li>
+          <li>Paid in two halves per hire: £2,500 by end of January, £2,500 by end of February</li>
+        </ul>
+      </div>
+      <div class="opt c"><span class="tag">Pay as you go</span>
+        <h3>Option C · Monthly</h3>
+        <div class="price"><b>£1,500</b><span>per worker, per month</span></div>
+        <p class="calc">16 workers × £1,500 = £24,000 a month</p>
+        <ul>
+          <li>Pay only for the months each worker is on site</li>
+          <li>If a worker leaves, you stop paying for that position until Syntech replaces them</li>
+          <li>Unlimited free replacements for the whole project</li>
+          <li>Invoiced monthly for each worker on site</li>
         </ul>
       </div>
     </div>
     <table class="cmp">
-      <thead><tr><th>Total cost to APC</th><th class="r">Option A · Flat</th><th class="r">Option B · Hourly</th></tr></thead>
+      <thead><tr><th>Total cost to APC (all 16)</th><th class="r">Option A</th><th class="r">Option B</th><th class="r">Option C</th></tr></thead>
       <tbody>
-        <tr><td>Monthly cost (all 16, base 40-hour week)</td><td class="r red"><b>£32,000 Jan · £32,000 Feb · then £0</b></td><td class="r">£13,867 every month</td></tr>
-        <tr><td>Actual start dates, to end of May 2027</td><td class="r red"><b>£64,000</b></td><td class="r">£70,400</td></tr>
-        <tr><td>All 16 for the full 26 weeks</td><td class="r red"><b>£64,000</b></td><td class="r">£83,200</td></tr>
+        <tr><td>Fee</td><td class="r">£4,000 per hire</td><td class="r">£5,000 per hire</td><td class="r">£1,500 per worker, per month</td></tr>
+        <tr><td>When it’s paid</td><td class="r">£32,000 Jan · £32,000 Feb</td><td class="r">£40,000 Jan · £40,000 Feb</td><td class="r">£24,000 every month</td></tr>
+        <tr><td>Free replacements</td><td class="r">1 per hire</td><td class="r">Unlimited</td><td class="r">Unlimited</td></tr>
+        <tr><td>Total over c. 6 months</td><td class="r red"><b>£64,000</b></td><td class="r red"><b>£80,000</b></td><td class="r">£144,000</td></tr>
       </tbody>
     </table>
-    <div class="save"><b>£6,400 – £19,200+</b><span>Minimum saving to APC with Option A. Hourly figures assume a 40-hour week; on the 11 on / 3 off rota contractors will work significantly more, so the real hourly cost will be higher.</span></div>
-    <p class="note">Option B based on £5 per worker per hour and a 40-hour week. Typical UK agency fees are 15–30% of salary for permanent hires (c. £7,140–£14,280 per worker on 6 months of APC earnings), with free replacement or rebate usually limited to 4–12 weeks (Nigel Wright UK fees FAQ; Workers Direct, UK Recruitment Agency Costs 2026).</p>
+    <div class="save"><b>£15,000 – £21,600</b><span>What a standard 12.5–18% construction agency fee would cost per hire, on annualised earnings close to £120,000. Syntech’s flat fee is £4,000–£5,000.</span></div>
+    <p class="note">Typical agency fees in construction recruitment are 12.5–18% of annual salary. At APC’s rates these trades earn close to £120,000 a year, so a standard fee across 16 hires would be £240,000–£345,600. Option C total assumes all 16 on site for 6 months.</p>
   </section>
 
   <section class="s" id="guarantee">
     <div class="eyebrow">03 · Free replacement guarantee</div>
-    <h2>Covered for 6 months.</h2>
+    <h2>Every option is covered.</h2>
     <div class="guar">
-      <div class="big"><b>6</b><span>months of free replacements in every £4,000 fee</span></div>
+      <div class="big"><b>3</b><span>options, every one with free replacements</span></div>
       <div>
-        <p>If a worker introduced by Syntech leaves, or is released by APC for reasons other than those excluded below, within 6 months of their first day on site, Syntech will source and supply a replacement free of charge.</p>
+        <p>If a worker introduced by Syntech leaves, or is released by APC for reasons other than those excluded below, Syntech will source and supply a replacement free of charge.</p>
         <div class="conds">
-          <div><b>Payment condition</b><span>Applies where both £2,000 halves for that hire have been paid by 31 January and 28 February 2027.</span></div>
-          <div><b>Period</b><span>A replacement worker is covered for the remainder of the original 6-month period, not a new 6 months.</span></div>
-          <div><b>No cap</b><span>No limit on the number of replacements within the 6-month period.</span></div>
+          <div><b>Option A</b><span>One free replacement per hire, at any point on the project.</span></div>
+          <div><b>Option B</b><span>Unlimited free replacements for the whole project.</span></div>
+          <div><b>Option C</b><span>Unlimited free replacements. Billing for the position stops from the day the worker leaves until the replacement starts.</span></div>
+          <div><b>Payment condition</b><span>Options A and B: both halves for that hire paid by 31 January and 28 February 2027. Option C: monthly invoices paid on time.</span></div>
           <div><b>Exclusions</b><span>Does not apply where a worker is released through redundancy, demobilisation or the end of the project, or where the role changes materially.</span></div>
         </div>
       </div>
@@ -257,10 +273,10 @@ footer b{color:#fff}
         <div class="eyebrow">04 · Commercial terms</div>
         <h3 style="margin-top:10px">Simple terms.</h3>
         <table class="terms"><tbody>
-          <tr><td>Fee</td><td>Option A (recommended): £4,000 flat per worker</td></tr>
-          <tr><td>Invoicing</td><td>Each hire invoiced in two halves of £2,000</td></tr>
-          <tr><td>Payment terms</td><td>£2,000 per hire by 31 January 2027<br>£2,000 per hire by 28 February 2027<br><span style="color:var(--mut);font-size:14px">£32,000 + £32,000 across all 16</span></td></tr>
-          <tr><td>Replacements</td><td>Free for 6 months from each worker’s start date, conditional on both halves for that hire being paid by the dates above</td></tr>
+          <tr><td>Fee</td><td>Option A: £4,000 per hire<br>Option B: £5,000 per hire<br>Option C: £1,500 per worker, per month</td></tr>
+          <tr><td>Invoicing</td><td>Options A and B: each hire invoiced in two halves<br>Option C: monthly, for each worker on site</td></tr>
+          <tr><td>Payment terms</td><td>Option A: £2,000 per hire by 31 January 2027 and £2,000 by 28 February 2027<br>Option B: £2,500 per hire by 31 January 2027 and £2,500 by 28 February 2027</td></tr>
+          <tr><td>Replacements</td><td>Option A: one free per hire. Options B and C: unlimited, for the whole project</td></tr>
           <tr><td>Basis</td><td>Contingent: no fee unless a worker mobilises</td></tr>
           <tr><td>VAT</td><td>Fees exclude VAT</td></tr>
         </tbody></table>
@@ -283,7 +299,7 @@ footer b{color:#fff}
     <div class="eyebrow">06 · Next steps</div>
     <h2>From signature to site.</h2>
     <div class="steps3">
-      <div><em>01</em><b>Sign</b><span>APC signs below.</span></div>
+      <div><em>01</em><b>Sign</b><span>APC chooses an option and signs below.</span></div>
       <div><em>02</em><b>Welder CVs</b><span>Syntech begins submitting welder CVs immediately for the ASAP requirement.</span></div>
       <div><em>03</em><b>4 January</b><span>Plater/fabricator and pipe fitter CVs follow for the 4 January mobilisation.</span></div>
     </div>
@@ -293,7 +309,7 @@ footer b{color:#fff}
 <div class="signwrap" id="sign"><div class="wrap">
   <div class="eyebrow">Agreement · Electronic signature</div>
   <h2 class="mont" style="font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:10px 0 8px;font-weight:800">Sign the proposal</h2>
-  <p class="lead" style="font-size:16px">By signing, both parties agree to the fee structure, free replacement guarantee and commercial terms above for the supply of 16 trades to the Edmonton Waste-to-Energy Boiler Installation.</p>
+  <p class="lead" style="font-size:16px">By signing, both parties agree to the fee option selected below, the free replacement guarantee and commercial terms above for the supply of 16 trades to the Edmonton Waste-to-Energy Boiler Installation.</p>
   <div class="parties">
     <div class="card syn">
       <div class="who">Signed for Syntech Recruitment</div>
@@ -314,6 +330,6 @@ footer b{color:#fff}
 
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-<script src="sign.js?v=7"></script>
+<script src="sign.js?v=8"></script>
 </body>
 </html>

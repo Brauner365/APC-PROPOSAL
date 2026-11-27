@@ -8,12 +8,13 @@ const H = {apikey: KEY, authorization: 'Bearer ' + KEY};
 const box = document.getElementById('apc'), $ = s => box.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = iso => new Date(iso).toLocaleString('en-GB', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
-const st = {status:undefined, err:'', method:'type', name:'', position:'', email:'', img:null, read:false, erec:false, consent:false, declining:false, reason:'', busy:false, signedBlob:null, consentAt:null};
+const st = {status:undefined, err:'', method:'type', name:'', position:'', email:'', option:'', img:null, read:false, erec:false, consent:false, declining:false, reason:'', busy:false, signedBlob:null, consentAt:null};
 const rpc = async (fn, args) => { const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method:'POST', headers:{...H, 'content-type':'application/json'}, body:JSON.stringify(args || {})}); const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'The signing service didn’t answer'); return j; };
 const hex = buf => crypto.subtle.digest('SHA-256', buf).then(b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''));
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
 const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
-const ready = () => st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
+const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £1,500 per worker per month, pay as you go'};
+const ready = () => !!st.option && st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
 
 async function load() {
   try { st.status = await rpc('apc_status', {pid:PID}); }
@@ -29,6 +30,8 @@ function view() {
     <p class="fine">Sealed copy fingerprint (SHA-256)</p><div class="mono">${esc(s.finalHash)}</div></div>`;
   if (s && s.status === 'declined') return `${hd}<p>This proposal was declined on ${fmt(s.at)}.</p><p class="muted">Reason: ${esc(s.reason)}</p><p>Syntech will be in touch. Call 01276 405 870 to talk it through.</p>`;
   return `${hd}
+    <div style="margin-bottom:16px"><div style="font-weight:600;font-size:14px;margin-bottom:8px">Fee option</div><div class="seg" role="group" aria-label="Fee option" style="margin:0">${['A','B','C'].map(k => `<button type="button" data-act="opt" data-v="${k}" aria-pressed="${st.option === k}">Option ${k}</button>`).join('')}</div>
+      <span class="muted" style="display:block;margin-top:6px;font-size:13px">${st.option ? esc(OPTS[st.option]) : 'Choose the option APC is signing for.'}</span></div>
     <div class="seg" role="group" aria-label="Signature method"><button type="button" data-act="method" data-v="type" aria-pressed="${st.method === 'type'}">Type</button><button type="button" data-act="method" data-v="draw" aria-pressed="${st.method === 'draw'}">Draw</button></div>
     ${st.method === 'type'
       ? `<div class="pad"><span class="sigtxt" data-preview>${esc(st.name.trim() || 'Your signature')}</span></div>`
@@ -67,7 +70,7 @@ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { st.r
 
 /* ---------- sealing (same layout as the measured signature-page boxes) ---------- */
 const PH = 841.92;
-const BOX = {sig:[312,271.5,544.5,316.5], name:[312,345.0,544.5,370.5], pos:[312,399.0,544.5,424.5], date:[312,453.7,544.5,479.2], ini:[312,507.7,385.5,533.2]};
+const BOX = {sig:[312,271.5,544.5,316.5], name:[312,345.0,544.5,370.5], pos:[312,399.0,544.5,424.5], date:[312,453.7,544.5,479.2], ini:[312,507.7,385.5,533.2], opt:[408.4,507.7,544.5,533.2]};
 const london = iso => new Date(iso).toLocaleString('en-GB', {timeZone:'Europe/London', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', timeZoneName:'short'});
 const day = iso => new Date(iso).toLocaleDateString('en-GB', {timeZone:'Europe/London', day:'numeric', month:'long', year:'numeric'});
 const clean = s => String(s ?? '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E£]/g, '');
@@ -86,6 +89,7 @@ async function seal(sig) {
   else { const t = clean(sig.name); p7.drawText(t, {x:sx0+2, y:PH-sb+8, size:fit(script, t, sx1-sx0, 30), font:script, color:navy}); }
   const text = (box, v) => { blank(box); const [x0,,x1,b] = box; v = clean(v); p7.drawText(v, {x:x0+1, y:PH-b+5, size:fit(F, v, x1-x0, 10.5), font:F, color:ink}); };
   text(BOX.name, sig.name); text(BOX.pos, sig.position); text(BOX.date, day(sig.at));
+  text(BOX.opt, `Option ${sig.option}`);
   const ini = clean(sig.initials);
   blank(BOX.ini, false); p7.drawLine({start:{x:BOX.ini[0], y:PH-BOX.ini[3]}, end:{x:BOX.ini[2], y:PH-BOX.ini[3]}, thickness:.75, color:line});
   p7.drawText(ini, {x:BOX.ini[0]+2, y:PH-BOX.ini[3]+4, size:18, font:script, color:navy});
@@ -109,6 +113,7 @@ async function seal(sig) {
   row('Document fingerprint', `SHA-256 of the proposal as issued: ${originalHash}`);
   row('Signed for the client', 'Atlantic Projects Company'); row('Signed by', `${sig.name}, ${sig.position} <${sig.email}>`);
   row('Signed at', london(sig.at)); row('Signature method', sig.method === 'draw' ? 'Drawn by hand on screen' : 'Typed'); row('Initials adopted', sig.initials);
+  row('Fee option selected', OPTS[sig.option]);
   row('Signed via', 'Syntech secure proposal link; name, position and work email entered by the signer');
   row('Consent to electronic records', sig.consentAt ? london(sig.consentAt) : 'Given before signing');
   row('Confirmation given', 'I have read this document and agree to sign it electronically, and I confirm I am authorised to sign on behalf of Atlantic Projects Company. My electronic signature is legally binding.');
@@ -133,6 +138,7 @@ box.addEventListener('input', async ev => {
 box.addEventListener('click', async ev => {
   const t = ev.target.closest('[data-act]'); if (!t) return; ev.preventDefault(); const a = t.dataset.act;
   if (a === 'method') { st.method = t.dataset.v; render(); }
+  if (a === 'opt') { st.option = t.dataset.v; render(); }
   if (a === 'clear') { st.img = null; render(); }
   if (a === 'decline-open') { st.declining = true; render(); }
   if (a === 'decline-cancel') { st.declining = false; render(); }
@@ -156,13 +162,13 @@ box.addEventListener('click', async ev => {
       const who = await rpc('apc_whoami'), events = await rpc('apc_events_for', {pid:PID});
       let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
       const at = new Date().toISOString(), name = st.name.trim(), email = st.email.trim().toLowerCase();
-      const sig = {name, position:st.position.trim(), email, method:st.method, drawn:st.method === 'draw' ? st.img : null, initials:initials(name), at, ip:who.ip, ua:navigator.userAgent.slice(0, 200), tz,
+      const sig = {name, option:st.option, position:st.position.trim(), email, method:st.method, drawn:st.method === 'draw' ? st.img : null, initials:initials(name), at, ip:who.ip, ua:navigator.userAgent.slice(0, 200), tz,
         consentAt:st.consentAt, readToEnd:st.read, events:[...(events || []).slice(-2), {at, type:'signed', by:email, note:`${st.method === 'draw' ? 'Drawn' : 'Typed'} signature by ${name}`, ip:who.ip}]};
       const {bytes, originalHash, finalHash} = await seal(sig);
       const path = `signed/${PID}-${finalHash.slice(0, 16)}.pdf`;
       const up = await fetch(`${SB}/storage/v1/object/apc-proposal/${path}`, {method:'POST', headers:{...H, 'content-type':'application/pdf', 'x-upsert':'false'}, body:new Blob([bytes], {type:'application/pdf'})});
       if (!up.ok) throw new Error('The signed copy couldn’t be saved. Nothing was signed; please try again.');
-      await rpc('apc_sign', {pid:PID, p:{status:'signed', name, position:sig.position, email, method:sig.method, initials:sig.initials, at, tz, originalHash, finalHash, path}});
+      await rpc('apc_sign', {pid:PID, p:{status:'signed', name, position:sig.position, email, method:sig.method, initials:sig.initials, option:sig.option, at, tz, originalHash, finalHash, path}});
       st.signedBlob = new Blob([bytes], {type:'application/pdf'});
       st.busy = false; await load();
       document.getElementById('topsign').textContent = 'Signed ✓';
