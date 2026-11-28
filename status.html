@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Proposal activity · Syntech</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f5f5f3;color:#111}
+header{background:#0b0b0b;color:#fff;padding:22px 24px;border-bottom:3px solid #E8302A}
+header b{font:800 13px Montserrat,sans-serif;letter-spacing:.18em;color:#E8302A;text-transform:uppercase}
+header h1{font:800 26px Montserrat,sans-serif;margin:6px 0 0}
+main{max-width:980px;margin:0 auto;padding:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.c{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:3px solid #ddd}
+.c.on{border-top-color:#E8302A}.c small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#777;font-weight:600}
+.c b{display:block;font:800 24px Montserrat,sans-serif;margin:6px 0 2px}.c span{font-size:13px;color:#666}
+.sig{background:#0b0b0b;color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:22px}.sig b{color:#E8302A}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+th{background:#0b0b0b;color:#fff;text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee;vertical-align:top}.t{font-weight:600}.mut{color:#777;font-size:13px}
+.err{background:#fff;padding:20px;border-radius:12px}
+button{background:#E8302A;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer}
+</style></head><body>
+<header><b>Syntech · Private</b><h1>APC proposal activity</h1></header>
+<main id="m"><p class="mut">Loading…</p></main>
+<script>
+const SB = 'https://kdorepgtvgwumdggjzqm.supabase.co';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtkb3JlcGd0dmd3dW1kZ2dqenFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3OTI4MTksImV4cCI6MjA4NzM2ODgxOX0.bv0NLZujyaGPfvOinVq_zeuED0RcReVLupoQlP-3voI'; // public anon key
+const k = new URLSearchParams(location.search).get('k') || '';
+try { localStorage.setItem('apc_admin', '1'); } catch {}
+const m = document.getElementById('m');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when = s => new Date(s).toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'});
+const dev = (ua = '') => (/iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows PC' : /Mac OS X/.test(ua) ? 'Mac' : 'Unknown') + (/Edg\//.test(ua) ? ' · Edge' : /Chrome\//.test(ua) ? ' · Chrome' : /Safari\//.test(ua) ? ' · Safari' : /Firefox\//.test(ua) ? ' · Firefox' : '');
+const LABEL = {opened:'Opened the proposal', read:'Read through to the signing section', downloaded:'Downloaded the PDF', consented:'Ticked the e-signature consent box', signed:'Signed', declined:'Declined'};
+async function load() {
+  const r = await fetch(SB + '/rest/v1/rpc/apc_board', {method:'POST', headers:{apikey:KEY, authorization:'Bearer ' + KEY, 'content-type':'application/json'}, body:JSON.stringify({k})});
+  if (!r.ok) { m.innerHTML = '<div class="err">This link isn’t valid. Use the private link from your alert emails.</div>'; return; }
+  const d = await r.json(), ev = d.events || [], s = d.signature;
+  const of = t => ev.filter(e => e.type === t);
+  const card = (t, title) => { const x = of(t); const last = x[0]; return '<div class="c' + (x.length ? ' on' : '') + '"><small>' + title + '</small><b>' + (x.length ? (t === 'opened' ? x.length + '×' : 'Yes') : 'Not yet') + '</b><span>' + (last ? 'Last: ' + when(last.at) : '&nbsp;') + '</span></div>'; };
+  const devices = new Set(of('opened').map(e => e.ip)).size;
+  let html = '<div class="cards">' + card('opened', 'Opened') + '<div class="c' + (devices ? ' on' : '') + '"><small>Devices / locations</small><b>' + devices + '</b><span>Different IP addresses</span></div>' + card('read', 'Read to the end') + card('downloaded', 'Downloaded PDF') + card('consented', 'E-sign consent') + '</div>';
+  html += s ? '<div class="sig"><b>' + (s.status === 'signed' ? 'SIGNED' : 'DECLINED') + '</b> by ' + esc(s.signer_name) + (s.signer_position ? ', ' + esc(s.signer_position) : '') + ' (' + esc(s.signer_email) + ') on ' + when(s.signed_at) + (s.fee_option ? ' · <b>Option ' + esc(s.fee_option) + '</b>' : '') + (s.decline_reason ? '<br>Reason: ' + esc(s.decline_reason) : '') + '</div>' : '<div class="sig">Not signed yet.</div>';
+  html += '<table><thead><tr><th>When</th><th>What</th><th>Device</th><th>IP</th></tr></thead><tbody>' + (ev.length ? ev.map(e => '<tr><td>' + when(e.at) + '</td><td><div class="t">' + (LABEL[e.type] || esc(e.type)) + '</div><div class="mut">' + esc(e.note) + '</div></td><td>' + dev(e.ua) + '</td><td class="mut">' + esc(e.ip) + '</td></tr>').join('') : '<tr><td colspan="4" class="mut">No activity yet.</td></tr>') + '</tbody></table>';
+  html += '<p class="mut" style="margin-top:14px">Your own visits from this device are no longer counted. <button onclick="load()">Refresh</button></p>';
+  m.innerHTML = html;
+}
+load();
+</script></body></html>

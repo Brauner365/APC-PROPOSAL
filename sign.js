@@ -72,7 +72,12 @@ function initCanvas() {
 }
 const saveBlob = (blob, name) => { const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); };
 // "read to the end": the signer has scrolled through the proposal to the signing section
-new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { st.read = true; o.disconnect(); } }).observe(document.getElementById('sign'));
+// visit tracking (your own visits are skipped once you've opened the private status link on this device)
+const ADMIN = (() => { try { return localStorage.getItem('apc_admin') === '1'; } catch { return false; } })();
+const track = (t, note) => { if (!ADMIN) rpc('apc_event', {pid:PID, t, note: note || ''}).catch(() => {}); };
+track('opened', (document.referrer ? 'From ' + document.referrer.slice(0, 120) : 'Direct link') + ' · ' + (window.innerWidth < 700 ? 'phone-size screen' : 'desktop-size screen'));
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { st.read = true; track('read', 'Scrolled through to the signing section'); o.disconnect(); } }).observe(document.getElementById('sign'));
+document.querySelectorAll('a[href="proposal.pdf"]').forEach(l => l.addEventListener('click', () => track('downloaded', 'Downloaded the PDF')));
 
 /* ---------- sealing (same layout as the measured signature-page boxes) ---------- */
 const PH = 841.92;
