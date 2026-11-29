@@ -41,6 +41,19 @@ async function load() {
   let html = '<div class="cards">' + card('opened', 'Opened') + '<div class="c' + (devices ? ' on' : '') + '"><small>Devices / locations</small><b>' + devices + '</b><span>Different IP addresses</span></div>' + card('read', 'Read to the end') + card('downloaded', 'Downloaded PDF') + card('cv', 'CVs downloaded') + card('consented', 'E-sign consent') + '</div>';
   html += s ? '<div class="sig"><b>' + (s.status === 'signed' ? 'SIGNED' : 'DECLINED') + '</b> by ' + esc(s.signer_name) + (s.signer_position ? ', ' + esc(s.signer_position) : '') + ' (' + esc(s.signer_email) + ') on ' + when(s.signed_at) + (s.fee_option ? ' · <b>Option ' + esc(s.fee_option) + '</b>' : '') + (s.decline_reason ? '<br>Reason: ' + esc(s.decline_reason) : '') + '</div>' : '<div class="sig">Not signed yet.</div>';
   html += '<table><thead><tr><th>When</th><th>What</th><th>Device</th><th>IP</th></tr></thead><tbody>' + (ev.length ? ev.map(e => '<tr><td>' + when(e.at) + '</td><td><div class="t">' + (LABEL[e.type] || esc(e.type)) + '</div><div class="mut">' + esc(e.note) + '</div></td><td>' + dev(e.ua) + '</td><td class="mut">' + esc(e.ip) + '</td></tr>').join('') : '<tr><td colspan="4" class="mut">No activity yet.</td></tr>') + '</tbody></table>';
+  try {
+    const cvs = await fetch('https://kdorepgtvgwumdggjzqm.supabase.co/functions/v1/apc-cv?k=' + encodeURIComponent(k)).then(r => r.ok ? r.json() : []);
+    const sub = Object.fromEntries((d.submitted || []).map(c => [c.cv_id, c]));
+    const T = {welder:'FCAW / MIG Welder', plater:'Plater / Fabricator', pipe:'Pipe Fitter'};
+    const dl = n => ev.filter(e => e.type === 'cv' && (e.note || '').includes(n));
+    const rows = ['welder','plater','pipe'].flatMap(r => cvs.filter(c => c.role === r)).map(c => { const s = sub[c.id], x = dl(c.name);
+      return '<tr><td><div class="t">' + esc(c.name) + '</div><div class="mut">' + esc(c.headline) + '</div></td><td>' + T[c.role] + '</td><td>' +
+        (s ? '<b style="color:#E8302A">Submitted manually</b><div class="mut">' + esc(s.submitted_via) + '</div>' : 'On the portal') + '</td><td>' +
+        (x.length ? '<b>' + x.length + '×</b><div class="mut">Last ' + when(x[0].at) + '</div>' : '<span class="mut">Not yet</span>') + '</td></tr>'; }).join('');
+    const cnt = r => cvs.filter(c => c.role === r).length;
+    html += '<h2 style="font:800 20px Montserrat,sans-serif;margin:30px 0 6px">Candidates</h2><p class="mut" style="margin:0 0 12px">' + cvs.length + ' CVs: ' + cnt('welder') + ' welders (4 needed), ' + cnt('plater') + ' plater/fabricators (6 needed), ' + cnt('pipe') + ' pipe fitters (6 needed) · ' + Object.keys(sub).length + ' submitted manually</p>' +
+      '<table><thead><tr><th>Candidate</th><th>Trade</th><th>Status</th><th>APC downloaded CV</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  } catch (e) {}
   html += '<p class="mut" style="margin-top:14px">Your own visits from this device are no longer counted. <button onclick="load()">Refresh</button></p>';
   m.innerHTML = html;
 }
