@@ -187,6 +187,24 @@ footer b{color:#fff}
 .tt2 b{font:800 15px Montserrat,sans-serif}.tt2 span{color:var(--mut);font-size:15px}
 .tk2{columns:2;column-gap:40px}.tk2 li{break-inside:avoid}
 @media(max-width:860px){.tt3,.tt2{grid-template-columns:1fr}.tk2{columns:1}}
+
+.cmpx{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 28px 14px}
+.cmph{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 10px;border-bottom:2px solid var(--ink)}
+.cmph b{font:800 16px Montserrat,sans-serif}.cmph span{color:var(--mut);font-size:14px}
+.cr{display:grid;grid-template-columns:minmax(230px,1.15fr) 2fr 170px;gap:22px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.cr:last-child{border-bottom:0}
+.cl b{font:700 15.5px Montserrat,sans-serif;display:inline}.cl em{font-style:normal;margin-left:8px;font:700 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:4px 8px;vertical-align:2px}
+.cl span{display:block;color:var(--mut);font-size:13.5px;margin-top:4px;line-height:1.4}
+.track{height:14px;background:var(--soft);border-radius:99px;display:flex;overflow:hidden}
+.bar{display:block;height:100%;background:#BDBDB8;border-radius:99px}
+.ext{display:block;height:100%;background:repeating-linear-gradient(135deg,#BDBDB8 0 6px,#E4E4E0 6px 12px);border-radius:0 99px 99px 0;margin-left:-6px}
+.cr.a .bar{background:var(--red)}.cr.b .bar,.cr.c .bar{background:var(--k)}.cr.m .bar{background:#9a9a96;border-radius:99px 0 0 99px}
+.cv{text-align:right;font:800 22px Montserrat,sans-serif;letter-spacing:-.01em}
+.cr.a .cv{color:var(--red);font-size:28px}.cr.m .cv{color:var(--mut);font-size:17px}
+.savex{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.savex div{background:var(--k);color:#fff;border-radius:16px;padding:22px 26px;display:flex;align-items:center;gap:20px;border-left:4px solid var(--red)}
+.savex b{font:800 34px Montserrat,sans-serif;color:var(--red);white-space:nowrap}.savex span{color:#D6D6D2;font-size:15px;line-height:1.45}
+@media(max-width:860px){.cr{grid-template-columns:1fr;gap:10px}.cv{text-align:left}.savex{grid-template-columns:1fr}.savex div{flex-direction:column;align-items:flex-start;gap:6px}.cmpx{padding:6px 18px 10px}.cmph{flex-direction:column;gap:4px}}
 </style>
 </head>
 <body>
@@ -273,17 +291,17 @@ footer b{color:#fff}
         <button type="button" class="btn pick" data-pick="C">Choose Option C</button>
       </div>
     </div>
-    <table class="cmp">
-      <thead><tr><th>Total cost to APC (all 16)</th><th class="r">Option A</th><th class="r">Option B</th><th class="r">Option C</th></tr></thead>
-      <tbody>
-        <tr><td>Fee</td><td class="r">£4,000 per hire</td><td class="r">£5,000 per hire</td><td class="r">£1,000 per worker, per month</td></tr>
-        <tr><td>When it’s paid</td><td class="r">–</td><td class="r">£40,000 Jan · £40,000 Feb</td><td class="r">£16,000 every month</td></tr>
-        <tr><td>Free replacements</td><td class="r">1 per hire</td><td class="r">Unlimited</td><td class="r">Unlimited</td></tr>
-        <tr><td>Total over c. 6 months</td><td class="r red"><b>£64,000</b></td><td class="r red"><b>£80,000</b></td><td class="r">£96,000<br><span style="font-size:13px;color:var(--mut)">if worked for the full 6 months</span></td></tr>
-      </tbody>
-    </table>
-    <div class="save"><b>£15,000 – £21,600</b><span>What a standard 12.5–18% construction agency fee would cost per hire, on annualised earnings close to £120,000. Syntech’s flat fee is £4,000–£5,000.</span></div>
-    <p class="note">Typical agency fees in construction recruitment are 12.5–18% of annual salary. At APC’s rates these trades earn close to £120,000 a year, so a standard fee across 16 hires would be £240,000–£345,600. Option C total assumes all 16 on site for 6 months.</p>
+    <div class="cmpx">
+      <div class="cmph"><b>Total cost to APC for all 16 trades</b><span>Over the c. 6 months remaining</span></div>
+      <div class="cr a"><div class="cl"><b>Option A · Flat fee</b><em>Lowest cost</em><span>£4,000 per hire, paid once · 1 free replacement per hire</span></div><div class="cb"><div class="track"><i class="bar" style="width:18.5%"></i></div></div><div class="cv">£64,000</div></div>
+      <div class="cr b"><div class="cl"><b>Option B · Full cover</b><span>£5,000 per hire · £40,000 Jan + £40,000 Feb · unlimited replacements</span></div><div class="cb"><div class="track"><i class="bar" style="width:23.1%"></i></div></div><div class="cv">£80,000</div></div>
+      <div class="cr c"><div class="cl"><b>Option C · Monthly</b><span>£16,000 a month if all 16 work the full 6 months · unlimited replacements</span></div><div class="cb"><div class="track"><i class="bar" style="width:27.8%"></i></div></div><div class="cv">≈ £96,000</div></div>
+      <div class="cr m"><div class="cl"><b>Standard agency fee</b><span>12.5–18% of annualised earnings close to £120,000 (£15,000–£21,600 per hire)</span></div><div class="cb"><div class="track"><i class="bar" style="width:69.4%"></i><i class="ext" style="width:30.6%"></i></div></div><div class="cv">£240,000 – £345,600</div></div>
+    </div>
+    <div class="savex">
+      <div><b>£176,000+</b><span>Option A saves at least this against a standard agency fee</span></div>
+      <div><b>£32,000</b><span>Option A costs this much less than Option C over 6 months</span></div>
+    </div>
   </section>
 
   <section class="s" id="guarantee">
