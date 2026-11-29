@@ -205,6 +205,27 @@ footer b{color:#fff}
 .savex div{background:var(--k);color:#fff;border-radius:16px;padding:22px 26px;display:flex;align-items:center;gap:20px;border-left:4px solid var(--red)}
 .savex b{font:800 34px Montserrat,sans-serif;color:var(--red);white-space:nowrap}.savex span{color:#D6D6D2;font-size:15px;line-height:1.45}
 @media(max-width:860px){.cr{grid-template-columns:1fr;gap:10px}.cv{text-align:left}.savex{grid-template-columns:1fr}.savex div{flex-direction:column;align-items:flex-start;gap:6px}.cmpx{padding:6px 18px 10px}.cmph{flex-direction:column;gap:4px}}
+
+.rq3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 8px}
+.rqh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.rqh b{display:block;font:800 18px Montserrat,sans-serif;margin-bottom:10px}
+.rqn{font:800 44px Montserrat,sans-serif;line-height:1;text-align:right}.rqn small{display:block;font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.rqo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rqo:last-child{border-bottom:0}
+.rqo span{font:700 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.rqo b{font-weight:700;font-size:16px;text-align:right}.rqo b small{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+.rqo.a b{color:var(--red);font:800 20px Montserrat,sans-serif}.rqo.a span{color:var(--red)}
+.rqt{display:grid;grid-template-columns:.8fr 1fr 1fr 1fr;margin-top:18px;background:var(--k);color:#fff;border-radius:16px;overflow:hidden}
+.rqt>div{padding:20px 24px;border-left:1px solid #2a2a2a}.rqt>div:first-child{border-left:0}
+.rqt1{display:flex;align-items:center;gap:12px}.rqt1 b{font:800 40px Montserrat,sans-serif}.rqt1 span{color:#BDBDB8;font-size:14px;line-height:1.3}
+.rqt2 span{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a9a96}
+.rqt2 b{display:block;font:800 26px Montserrat,sans-serif;margin:6px 0 2px}.rqt2 b small{font-size:14px;color:#BDBDB8;font-weight:600}
+.rqt2 em{font-style:normal;font-size:13px;color:#BDBDB8}
+.rqt2.a{background:var(--red)}.rqt2.a span,.rqt2.a em{color:#fff;opacity:.85}
+.rqs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.rqs span{background:var(--soft);border-radius:99px;padding:8px 14px;font-size:13.5px;color:var(--mut)}
+@media(max-width:860px){.rq3{grid-template-columns:1fr}.rqt{grid-template-columns:1fr 1fr}.rqt>div:nth-child(3){border-left:0}.rqt>div{border-top:1px solid #2a2a2a;padding:16px}.rqt2 b{font-size:21px}.rqt2 b small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -238,16 +259,33 @@ footer b{color:#fff}
     <div class="eyebrow">01 · The requirement</div>
     <h2>A fixed-cost route to 16 trades.</h2>
     <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Syntech is contracted to deliver across the whole project. APC chooses a flat introduction fee per hire or a monthly pay-as-you-go fee; each worker is employed directly by APC.</p>
-    <table>
-      <thead><tr><th>Trade</th><th class="r">Heads</th><th class="r">Mobilisation</th><th class="r">Option A</th><th class="r">Option B</th><th class="r">Option C</th></tr></thead>
-      <tbody>
-        <tr><td>FCAW/MIG Welders</td><td class="r">4</td><td class="r"><span class="chip">ASAP</span></td><td class="r">£16,000</td><td class="r">£20,000</td><td class="r">£4,000 a month<div style="font-size:12.5px;font-weight:600;color:var(--red);margin-top:2px">≈ £24,000 over 6 months</div></td></tr>
-        <tr><td>Plater/Fabricators</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td><td class="r">£30,000</td><td class="r">£6,000 a month<div style="font-size:12.5px;font-weight:600;color:var(--red);margin-top:2px">≈ £36,000 over 6 months</div></td></tr>
-        <tr><td>Pipe Fitters</td><td class="r">6</td><td class="r"><span class="chip k">4 Jan 2027</span></td><td class="r">£24,000</td><td class="r">£30,000</td><td class="r">£6,000 a month<div style="font-size:12.5px;font-weight:600;color:var(--red);margin-top:2px">≈ £36,000 over 6 months</div></td></tr>
-        <tr class="tot"><td>Total</td><td class="r">16</td><td></td><td class="r red">£64,000</td><td class="r red">£80,000</td><td class="r red">£16,000 a month<div style="font-size:12.5px;font-weight:600;color:var(--red);margin-top:2px">≈ £96,000 over 6 months</div></td></tr>
-      </tbody>
-    </table>
-    <p class="note">Site terms as advised by APC: 11 days on / 3 off, days and nights · travel paid on mobilisation and once a month · all workers PAYE and directly employed by APC, as per the site agreement.</p>
+    <div class="rq3">
+      <div class="rq">
+        <div class="rqh"><div><b>FCAW/MIG Welders</b><span class="chip">ASAP</span></div><div class="rqn">4<small>heads</small></div></div>
+        <div class="rqo a"><span>Option A</span><b>£16,000</b></div>
+        <div class="rqo"><span>Option B</span><b>£20,000</b></div>
+        <div class="rqo"><span>Option C</span><b>£4,000 a month<small>≈ £24,000 over 6 months</small></b></div>
+      </div>
+      <div class="rq">
+        <div class="rqh"><div><b>Plater/Fabricators</b><span class="chip k">4 Jan 2027</span></div><div class="rqn">6<small>heads</small></div></div>
+        <div class="rqo a"><span>Option A</span><b>£24,000</b></div>
+        <div class="rqo"><span>Option B</span><b>£30,000</b></div>
+        <div class="rqo"><span>Option C</span><b>£6,000 a month<small>≈ £36,000 over 6 months</small></b></div>
+      </div>
+      <div class="rq">
+        <div class="rqh"><div><b>Pipe Fitters</b><span class="chip k">4 Jan 2027</span></div><div class="rqn">6<small>heads</small></div></div>
+        <div class="rqo a"><span>Option A</span><b>£24,000</b></div>
+        <div class="rqo"><span>Option B</span><b>£30,000</b></div>
+        <div class="rqo"><span>Option C</span><b>£6,000 a month<small>≈ £36,000 over 6 months</small></b></div>
+      </div>
+    </div>
+    <div class="rqt">
+      <div class="rqt1"><b>16</b><span>trades in total</span></div>
+      <div class="rqt2 a"><span>Option A</span><b>£64,000</b><em>one-off fees</em></div>
+      <div class="rqt2"><span>Option B</span><b>£80,000</b><em>£40k Jan + £40k Feb</em></div>
+      <div class="rqt2"><span>Option C</span><b>£16,000<small>/month</small></b><em>≈ £96,000 over 6 months</em></div>
+    </div>
+    <div class="rqs"><span>11 on / 3 off, days and nights</span><span>Travel paid on mobilisation and monthly</span><span>All PAYE, directly employed by APC</span></div>
   </section>
 
   <section class="s" id="fees">
