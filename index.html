@@ -242,6 +242,18 @@ footer b{color:#fff}
 .flatnote{display:flex;gap:22px;align-items:baseline;background:var(--soft);border-left:4px solid var(--red);border-radius:12px;padding:18px 24px;margin:0 0 28px;max-width:920px}
 .flatnote b{font:800 14px Montserrat,sans-serif;white-space:nowrap}.flatnote p{margin:0;font-size:16px;line-height:1.55}
 @media(max-width:860px){.flatnote{flex-direction:column;gap:6px}}
+
+.cap{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;background:var(--k);color:#fff;border-radius:20px;padding:34px 36px;margin:0 0 30px;border-left:6px solid var(--red)}
+.capk{font:700 11px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cap h3{font:800 30px Montserrat,sans-serif;margin:8px 0 10px;color:#fff}
+.cap p{margin:0;color:#D6D6D2;font-size:16px;line-height:1.6}
+.capr{display:grid;gap:12px}
+.capv{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px 20px}
+.capv.a{background:var(--red);border-color:var(--red)}
+.capv span{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#BDBDB8}
+.capv.a span,.capv.a em{color:#fff;opacity:.9}
+.capv b{display:block;font:800 34px Montserrat,sans-serif;margin:4px 0 2px}.capv em{font-style:normal;font-size:13.5px;color:#BDBDB8}
+@media(max-width:860px){.cap{grid-template-columns:1fr;padding:24px}.cap h3{font-size:24px}}
 </style>
 </head>
 <body id="top">
@@ -307,7 +319,17 @@ footer b{color:#fff}
   <section class="s" id="fees">
     <div class="eyebrow">02 · Fees</div>
     <h2>Three ways to buy. All covered.</h2>
-    <div class="flatnote"><b>Why a flat fee works on this job</b><p>With the hours involved and the 11 on / 3 off rotation, a flat fee is much easier to budget than an hourly rate. Your cost stays the same however many hours, nights or overtime the crew put in.</p></div>
+    <div class="cap">
+      <div class="capl">
+        <span class="capk">Fixed recruitment cost</span>
+        <h3>One number for finance.</h3>
+        <p>Choose a flat fee and APC’s recruitment cost for all 16 trades is capped from day one. With the hours involved and the 11 on / 3 off rotation, it’s far easier to budget than an hourly rate: the cost stays the same however many hours, nights or overtime the crew put in, and however long the project runs. Budget it once, sign it off, done.</p>
+      </div>
+      <div class="capr">
+        <div class="capv a"><span>Option A · capped at</span><b>£64,000</b><em>16 hires, 1 free replacement each</em></div>
+        <div class="capv"><span>Option B · capped at</span><b>£80,000</b><em>16 hires, unlimited replacements</em></div>
+      </div>
+    </div>
     <div class="opts">
       <div class="opt a" data-opt="A"><span class="tag">Lowest cost</span>
         <h3>Option A · Flat fee</h3>
