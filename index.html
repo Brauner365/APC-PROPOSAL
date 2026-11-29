@@ -169,13 +169,22 @@ footer b{color:#fff}
   .opt{padding:26px}.card{padding:22px}
   td,th{padding:12px 10px}
 }
+
+#cvs[hidden]{display:none!important}
+.cvgrp{margin:0 0 30px}.cvgrp h3{display:flex;align-items:baseline;gap:12px;font:800 20px Montserrat,sans-serif;margin:0 0 14px}
+.cvgrp h3 small{font:600 13px Inter,sans-serif;color:var(--mut)}
+.cvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--red)}
+.cv b{font:800 17px Montserrat,sans-serif}.cv .hd{font-size:14px;font-weight:600;color:var(--ink)}.cv .dt{font-size:13px;color:var(--mut);flex:1}
+.cv a{margin-top:8px;align-self:flex-start;background:var(--k);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:8px}
+.cv a:hover{background:var(--red)}
 </style>
 </head>
 <body>
 
 <header class="bar"><div class="wrap">
   <img src="logo.png" alt="Syntech Recruitment">
-  <nav><a href="#requirement">Requirement</a><a href="#fees">Fees</a><a href="#guarantee">Guarantee</a><a href="#terms">Terms</a><a class="btn sm" href="#sign" id="topsign">Review &amp; sign</a></nav>
+  <nav><a href="#requirement">Requirement</a><a href="#cvs" id="navcvs" hidden>Candidates</a><a href="#fees">Fees</a><a href="#guarantee">Guarantee</a><a href="#terms">Terms</a><a class="btn sm" href="#sign" id="topsign">Review &amp; sign</a></nav>
 </div></header>
 
 <div class="hero"><img class="hb" src="logo.png" alt=""><div class="hr"></div><div class="wrap">
@@ -212,6 +221,13 @@ footer b{color:#fff}
       </tbody>
     </table>
     <p class="note">Site terms as advised by APC: 11 days on / 3 off, days and nights · travel paid on mobilisation and once a month · all workers PAYE and directly employed by APC, as per the site agreement.</p>
+  </section>
+
+  <section class="s" id="cvs" hidden>
+    <div class="eyebrow">Candidates ready now</div>
+    <h2>CVs by trade.</h2>
+    <p class="lead">Every candidate below has been screened by Syntech against the Edmonton requirement. Download any CV in Word format.</p>
+    <div id="cvlist"></div>
   </section>
 
   <section class="s" id="fees">
@@ -350,5 +366,6 @@ footer b{color:#fff}
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
 <script src="sign.js?v=12"></script>
+<script src="cvs.js?v=1"></script>
 </body>
 </html>

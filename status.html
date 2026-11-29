@@ -25,20 +25,20 @@ button{background:#E8302A;color:#fff;border:0;border-radius:8px;padding:9px 14px
 const SB = 'https://kdorepgtvgwumdggjzqm.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtkb3JlcGd0dmd3dW1kZ2dqenFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3OTI4MTksImV4cCI6MjA4NzM2ODgxOX0.bv0NLZujyaGPfvOinVq_zeuED0RcReVLupoQlP-3voI'; // public anon key
 const k = new URLSearchParams(location.search).get('k') || '';
-try { localStorage.setItem('apc_admin', '1'); } catch {}
+try { localStorage.setItem('apc_admin', '1'); if (k) localStorage.setItem('apc_k', k); } catch {}
 const m = document.getElementById('m');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const when = s => new Date(s).toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'});
 const dev = (ua = '') => (/iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows PC' : /Mac OS X/.test(ua) ? 'Mac' : 'Unknown') + (/Edg\//.test(ua) ? ' · Edge' : /Chrome\//.test(ua) ? ' · Chrome' : /Safari\//.test(ua) ? ' · Safari' : /Firefox\//.test(ua) ? ' · Firefox' : '');
-const LABEL = {opened:'Opened the proposal', read:'Read through to the signing section', downloaded:'Downloaded the PDF', consented:'Ticked the e-signature consent box', signed:'Signed', declined:'Declined'};
+const LABEL = {opened:'Opened the proposal', read:'Read through to the signing section', downloaded:'Downloaded the PDF', consented:'Ticked the e-signature consent box', cv:'Downloaded a candidate CV', signed:'Signed', declined:'Declined'};
 async function load() {
   const r = await fetch(SB + '/rest/v1/rpc/apc_board', {method:'POST', headers:{apikey:KEY, authorization:'Bearer ' + KEY, 'content-type':'application/json'}, body:JSON.stringify({k})});
   if (!r.ok) { m.innerHTML = '<div class="err">This link isn’t valid. Use the private link from your alert emails.</div>'; return; }
   const d = await r.json(), ev = d.events || [], s = d.signature;
   const of = t => ev.filter(e => e.type === t);
-  const card = (t, title) => { const x = of(t); const last = x[0]; return '<div class="c' + (x.length ? ' on' : '') + '"><small>' + title + '</small><b>' + (x.length ? (t === 'opened' ? x.length + '×' : 'Yes') : 'Not yet') + '</b><span>' + (last ? 'Last: ' + when(last.at) : '&nbsp;') + '</span></div>'; };
+  const card = (t, title) => { const x = of(t); const last = x[0]; return '<div class="c' + (x.length ? ' on' : '') + '"><small>' + title + '</small><b>' + (x.length ? ((t === 'opened' || t === 'cv') ? x.length + '×' : 'Yes') : 'Not yet') + '</b><span>' + (last ? 'Last: ' + when(last.at) : '&nbsp;') + '</span></div>'; };
   const devices = new Set(of('opened').map(e => e.ip)).size;
-  let html = '<div class="cards">' + card('opened', 'Opened') + '<div class="c' + (devices ? ' on' : '') + '"><small>Devices / locations</small><b>' + devices + '</b><span>Different IP addresses</span></div>' + card('read', 'Read to the end') + card('downloaded', 'Downloaded PDF') + card('consented', 'E-sign consent') + '</div>';
+  let html = '<div class="cards">' + card('opened', 'Opened') + '<div class="c' + (devices ? ' on' : '') + '"><small>Devices / locations</small><b>' + devices + '</b><span>Different IP addresses</span></div>' + card('read', 'Read to the end') + card('downloaded', 'Downloaded PDF') + card('cv', 'CVs downloaded') + card('consented', 'E-sign consent') + '</div>';
   html += s ? '<div class="sig"><b>' + (s.status === 'signed' ? 'SIGNED' : 'DECLINED') + '</b> by ' + esc(s.signer_name) + (s.signer_position ? ', ' + esc(s.signer_position) : '') + ' (' + esc(s.signer_email) + ') on ' + when(s.signed_at) + (s.fee_option ? ' · <b>Option ' + esc(s.fee_option) + '</b>' : '') + (s.decline_reason ? '<br>Reason: ' + esc(s.decline_reason) : '') + '</div>' : '<div class="sig">Not signed yet.</div>';
   html += '<table><thead><tr><th>When</th><th>What</th><th>Device</th><th>IP</th></tr></thead><tbody>' + (ev.length ? ev.map(e => '<tr><td>' + when(e.at) + '</td><td><div class="t">' + (LABEL[e.type] || esc(e.type)) + '</div><div class="mut">' + esc(e.note) + '</div></td><td>' + dev(e.ua) + '</td><td class="mut">' + esc(e.ip) + '</td></tr>').join('') : '<tr><td colspan="4" class="mut">No activity yet.</td></tr>') + '</tbody></table>';
   html += '<p class="mut" style="margin-top:14px">Your own visits from this device are no longer counted. <button onclick="load()">Refresh</button></p>';
