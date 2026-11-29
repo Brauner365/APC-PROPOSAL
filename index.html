@@ -170,6 +170,23 @@ footer b{color:#fff}
   td,th{padding:12px 10px}
 }
 
+
+.tt3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 10px;position:relative}
+.tt.a{background:var(--k);color:#fff;border:0;box-shadow:0 0 0 3px var(--red)}
+.ttag{display:inline-block;font:700 10.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:5px 10px}
+.tt.c .ttag,.tt.b .ttag{background:var(--k)}
+.tt h4{font:700 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 6px;color:var(--mut)}
+.tt.a h4{color:#BDBDB8}
+.tp{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}.tp b{font:800 40px Montserrat,sans-serif;letter-spacing:-.02em}.tt.a .tp b{color:var(--red)}.tp span{font-size:14px;color:var(--mut)}.tt.a .tp span{color:#BDBDB8}
+.tr{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.tt.a .tr{border-color:#2a2a2a}
+.tr span{color:var(--mut)}.tt.a .tr span{color:#9a9a96}.tr b{text-align:right;font-weight:600}
+.tt2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.tt2 div{background:var(--soft);border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:baseline}
+.tt2 b{font:800 15px Montserrat,sans-serif}.tt2 span{color:var(--mut);font-size:15px}
+.tk2{columns:2;column-gap:40px}.tk2 li{break-inside:avoid}
+@media(max-width:860px){.tt3,.tt2{grid-template-columns:1fr}.tk2{columns:1}}
 </style>
 </head>
 <body>
@@ -288,31 +305,27 @@ footer b{color:#fff}
   </section>
 
   <section class="s" id="terms">
-    <div class="cols">
-      <div>
-        <div class="eyebrow">04 · Commercial terms</div>
-        <h3 style="margin-top:10px">Simple terms.</h3>
-        <table class="terms"><tbody>
-          <tr><td>Fee</td><td>Option A: £4,000 per hire<br>Option B: £5,000 per hire<br>Option C: £1,000 per worker, per month</td></tr>
-          <tr><td>Invoicing</td><td>Option A: each hire invoiced once<br>Option B: each hire invoiced in two halves<br>Option C: monthly, for each worker on site</td></tr>
-          <tr><td>Payment terms</td><td>Option A: £4,000 per hire, paid as a single one-off fee<br>Option B: £2,500 per hire by 31 January 2027 and £2,500 by 28 February 2027</td></tr>
-          <tr><td>Replacements</td><td>Option A: one free per hire. Options B and C: unlimited, for the whole project</td></tr>
-          <tr><td>Basis</td><td>Contingent: no fee unless a worker mobilises</td></tr>
-          <tr><td>VAT</td><td>Fees exclude VAT</td></tr>
-        </tbody></table>
-      </div>
-      <div>
-        <div class="eyebrow">05 · With every CV</div>
-        <h3 style="margin-top:10px">Site-ready paperwork.</h3>
-        <ul class="ticks">
-          <li>Up-to-date CV and any training certificates</li>
-          <li>Trade certificates (welders exempt, as a weld test is required on site)</li>
-          <li>CCNSG Safety Passport, where held (APC can arrange if required)</li>
-          <li>UK/Irish passport and UK right to work share code (if applicable)</li>
-          <li>Home address, email and contact number</li>
-        </ul>
-      </div>
+    <div class="eyebrow">04 · Commercial terms</div>
+    <h2>Simple terms.</h2>
+    <div class="tt3">
+        <div class="tt a"><span class="ttag">Lowest cost</span><h4>Option A · Flat fee</h4><div class="tp"><b>£4,000</b><span>per hire</span></div><div class="tr"><span>Invoiced</span><b>Once per hire</b></div><div class="tr"><span>Paid</span><b>One-off fee</b></div><div class="tr"><span>Replacements</span><b>1 free per hire</b></div></div>
+        <div class="tt b"><span class="ttag">Full cover</span><h4>Option B · Full cover</h4><div class="tp"><b>£5,000</b><span>per hire</span></div><div class="tr"><span>Invoiced</span><b>Two halves per hire</b></div><div class="tr"><span>Paid</span><b>£2,500 by 31 Jan 2027<br>£2,500 by 28 Feb 2027</b></div><div class="tr"><span>Replacements</span><b>Unlimited, whole project</b></div></div>
+        <div class="tt c"><span class="ttag">Pay as you go</span><h4>Option C · Monthly</h4><div class="tp"><b>£1,000</b><span>per worker / month</span></div><div class="tr"><span>Invoiced</span><b>Monthly, per worker on site</b></div><div class="tr"><span>Paid</span><b>Monthly</b></div><div class="tr"><span>Replacements</span><b>Unlimited, whole project</b></div></div>
     </div>
+    <div class="tt2">
+      <div><b>Contingent</b><span>No fee unless a worker mobilises on site</span></div>
+      <div><b>VAT</b><span>All fees exclude VAT</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:56px">05 · With every CV</div>
+    <h2>Site-ready paperwork.</h2>
+    <ul class="ticks tk2">
+      <li>Up-to-date CV and any training certificates</li>
+      <li>Trade certificates (welders exempt, as a weld test is required on site)</li>
+      <li>CCNSG Safety Passport, where held (APC can arrange if required)</li>
+      <li>UK/Irish passport and UK right to work share code (if applicable)</li>
+      <li>Home address, email and contact number</li>
+    </ul>
   </section>
 
   <section class="s">
