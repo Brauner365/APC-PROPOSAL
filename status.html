@@ -48,7 +48,7 @@ async function load() {
     const dl = n => ev.filter(e => e.type === 'cv' && (e.note || '').includes(n));
     const rows = ['welder','plater','pipe'].flatMap(r => cvs.filter(c => c.role === r)).map(c => { const s = sub[c.id], x = dl(c.name);
       return '<tr><td><div class="t">' + esc(c.name) + '</div><div class="mut">' + esc(c.headline) + '</div></td><td>' + T[c.role] + '</td><td>' +
-        (s ? '<b style="color:#E8302A">Submitted manually</b><div class="mut">' + esc(s.submitted_via) + '</div>' : 'On the portal') + '</td><td>' +
+        (s ? '<b style="color:#E8302A">Submitted manually</b><div class="mut">' + esc(s.submitted_via) + ' · ' + new Date(s.submitted_at).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'}) + '</div>' : 'On the portal') + '</td><td>' +
         (x.length ? '<b>' + x.length + '×</b><div class="mut">Last ' + when(x[0].at) + '</div>' : '<span class="mut">Not yet</span>') + '</td></tr>'; }).join('');
     const cnt = r => cvs.filter(c => c.role === r).length;
     html += '<h2 style="font:800 20px Montserrat,sans-serif;margin:30px 0 6px">Candidates</h2><p class="mut" style="margin:0 0 12px">' + cvs.length + ' CVs: ' + cnt('welder') + ' welders (4 needed), ' + cnt('plater') + ' plater/fabricators (6 needed), ' + cnt('pipe') + ' pipe fitters (6 needed) · ' + Object.keys(sub).length + ' submitted manually</p>' +
