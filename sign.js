@@ -13,8 +13,8 @@ const rpc = async (fn, args) => { const r = await fetch(`${SB}/rest/v1/rpc/${fn}
 const hex = buf => crypto.subtle.digest('SHA-256', buf).then(b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''));
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
 const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
-const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £1,000 per worker per month, pay as you go'};
-const PICK = {A:['Option A · £4,000 per hire','One-off fee per hire, paid in full. One free replacement.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £1,000 per worker, per month','Pay as you go, unlimited replacements. Invoiced monthly per worker on site.']};
+const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £1,000 per worker per month, pay as you go', D:'Option D - £5 per worker per hour worked'};
+const PICK = {A:['Option A · £4,000 per hire','One-off fee per hire, paid in full. One free replacement.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £1,000 per worker, per month','Pay as you go, unlimited replacements. Invoiced monthly per worker on site.'], D:['Option D · £5 per worker, per hour','Charged on timesheeted hours, days or nights. Invoiced weekly.']};
 const ready = () => !!st.option && st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
 
 async function load() {
@@ -32,7 +32,7 @@ function view() {
   if (s && s.status === 'declined') return `${hd}<p>This proposal was declined on ${fmt(s.at)}.</p><p class="muted">Reason: ${esc(s.reason)}</p><p>Syntech will be in touch. Call 01276 405 870 to talk it through.</p>`;
   return `${hd}
     <div style="font-weight:600;font-size:14px;margin-bottom:8px">Fee option <span class="muted" style="font-weight:400">(required)</span></div>
-    <div class="optpick" role="radiogroup" aria-label="Fee option">${['A','B','C'].map(k => `<label class="${st.option === k ? 'on' : ''}"><input type="radio" name="feeopt" data-bind="option" value="${k}" ${st.option === k ? 'checked' : ''}><div><b>${esc(PICK[k][0])}</b><span>${esc(PICK[k][1])}</span></div></label>`).join('')}</div>
+    <div class="optpick" role="radiogroup" aria-label="Fee option">${['A','B','C','D'].map(k => `<label class="${st.option === k ? 'on' : ''}"><input type="radio" name="feeopt" data-bind="option" value="${k}" ${st.option === k ? 'checked' : ''}><div><b>${esc(PICK[k][0])}</b><span>${esc(PICK[k][1])}</span></div></label>`).join('')}</div>
     <div class="seg" role="group" aria-label="Signature method"><button type="button" data-act="method" data-v="type" aria-pressed="${st.method === 'type'}">Type</button><button type="button" data-act="method" data-v="draw" aria-pressed="${st.method === 'draw'}">Draw</button></div>
     ${st.method === 'type'
       ? `<div class="pad"><span class="sigtxt" data-preview>${esc(st.name.trim() || 'Your signature')}</span></div>`
@@ -120,7 +120,7 @@ async function seal(sig) {
   page.drawText('Trades Supply Proposal - Atlantic Projects Company - Edmonton Waste-to-Energy Boiler Installation', {x:M, y, size:9, font:F, color:grey}); y -= 28;
   const wrap = (t, max, f, s) => { const out = []; let ln = ''; const words = clean(t).split(' ').flatMap(w => { if (f.widthOfTextAtSize(w, s) <= max) return [w]; const parts = []; let cur = ''; for (const ch of w) { if (f.widthOfTextAtSize(cur + ch, s) > max) { parts.push(cur); cur = ch; } else cur += ch; } return [...parts, cur]; }); for (const w of words) { const tr = ln ? ln + ' ' + w : w; if (f.widthOfTextAtSize(tr, s) > max && ln) { out.push(ln); ln = w; } else ln = tr; } out.push(ln); return out; };
   const row = (k, v) => { const ls = wrap(v, W-2*M-165, F, 9.5); if (y - ls.length*13 < 60) { page = doc.addPage([W, PH]); y = PH - M; } page.drawText(clean(k), {x:M, y, size:9.5, font:FB, color:ink}); ls.forEach((l, i) => page.drawText(l, {x:M+165, y:y-i*13, size:9.5, font:F, color:ink})); y -= ls.length*13 + 7; };
-  row('Document', 'Syntech Recruitment - Trades Supply Proposal (3 pages)'); row('Reference', PID);
+  row('Document', 'Syntech Recruitment - Trades Supply Proposal (4 pages)'); row('Reference', PID);
   row('Document fingerprint', `SHA-256 of the proposal as issued: ${originalHash}`);
   row('Signed for the client', 'Atlantic Projects Company'); row('Signed by', `${sig.name}, ${sig.position} <${sig.email}>`);
   row('Signed at', london(sig.at)); row('Signature method', sig.method === 'draw' ? 'Drawn by hand on screen' : 'Typed'); row('Initials adopted', sig.initials);

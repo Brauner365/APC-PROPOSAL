@@ -42,7 +42,7 @@ button,input,textarea{font:inherit;color:inherit}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px;padding-top:22px;border-top:1px solid #2A2A2A}
 .meta span{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A8A86;margin-bottom:4px}
 .meta b{font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-34px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px;position:relative;z-index:2}
 .stat{background:#fff;border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.10);border-top:4px solid var(--k)}
 .stat.hl{border-top-color:var(--red)}
 .stat b{display:block;font:800 30px Montserrat,sans-serif;letter-spacing:-.02em}
@@ -69,7 +69,7 @@ tr.tot td{font-weight:800;border-bottom:0;background:var(--soft)}
 .chip{display:inline-block;font:700 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#FDECEB;color:#B8221D}.chip.k{background:#EDEDEA;color:var(--ink)}
 .note{color:var(--mut);font-size:14px;margin:14px 0 0}
 
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .opt{border-radius:20px;padding:30px;border:1.5px solid var(--line);position:relative}
 .opt.a{background:var(--k);color:#fff;border:0}
 .opt .price span{font-size:15px}
@@ -171,7 +171,7 @@ footer b{color:#fff}
 }
 
 
-.tt3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tt3{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .tt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 10px;position:relative}
 .tt.a{background:var(--k);color:#fff;border:0;box-shadow:0 0 0 3px var(--red)}
 .ttag{display:inline-block;font:700 10.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:5px 10px}
@@ -258,6 +258,14 @@ footer b{color:#fff}
 .scale{display:flex;gap:18px;align-items:flex-start;margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:18px 22px}
 .sci{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:800 22px/34px Montserrat,sans-serif;text-align:center}
 .scale b{font:800 16px Montserrat,sans-serif}.scale p{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.55}
+
+.mgx{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 28px}
+.mgh b{display:block;font:800 17px Montserrat,sans-serif}.mgh span{display:block;color:var(--mut);font-size:14.5px;margin:4px 0 10px}
+.mgr{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.mgr b{font:800 18px Montserrat,sans-serif}.mgr.std b{color:var(--mut)}.mgr.a b{color:var(--red);font-size:22px}
+.mgx p{margin:10px 0 0;color:var(--mut);font-size:13px}
+
+@media(max-width:860px){.opts,.tt3{grid-template-columns:1fr}.mgx{padding:18px}}
 </style>
 </head>
 <body id="top">
@@ -284,13 +292,14 @@ footer b{color:#fff}
     <div class="stat hl"><span>Option A · Flat fee</span><b>£4,000</b><em>per hire · 1 free replacement</em></div>
     <div class="stat hl"><span>Option B · Full cover</span><b>£5,000</b><em>per hire · unlimited replacements (for the duration of the contract)</em></div>
     <div class="stat"><span>Option C · Pay as you go</span><b>£1,000</b><em>per worker, per month</em></div>
+    <div class="stat"><span>Option D · Hourly</span><b>£5</b><em>per worker, per hour worked</em></div>
   </div>
-  <div class="paysplit"><b>How you pay</b><div class="pp"><span><strong>A</strong> £4,000 one-off per hire</span><span><strong>B</strong> £2,500 end Jan + £2,500 end Feb</span><span><strong>C</strong> monthly, per worker on site</span></div></div>
+  <div class="paysplit"><b>How you pay</b><div class="pp"><span><strong>A</strong> £4,000 one-off per hire</span><span><strong>B</strong> £2,500 end Jan + £2,500 end Feb</span><span><strong>C</strong> monthly, per worker on site</span><span><strong>D</strong> weekly, from timesheets</span></div></div>
 
   <section class="s" id="requirement">
     <div class="eyebrow">01 · The requirement</div>
     <h2>A fixed-cost route to 16 trades.</h2>
-    <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Syntech is contracted to deliver across the whole project. APC chooses a flat introduction fee per hire or a monthly pay-as-you-go fee; each worker is employed directly by APC.</p>
+    <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Syntech is contracted to deliver across the whole project. APC chooses a flat introduction fee per hire, a monthly pay-as-you-go fee or an hourly rate; each worker is employed directly by APC.</p>
     <div class="rq3">
       <div class="rq">
         <div class="rqh"><div><b>FCAW/MIG Welders</b><span class="chip">ASAP</span></div><div class="rqn">4<small>heads</small></div></div>
@@ -323,7 +332,7 @@ footer b{color:#fff}
 
   <section class="s" id="fees">
     <div class="eyebrow">02 · Fees</div>
-    <h2>Three ways to buy. All covered.</h2>
+    <h2>Four ways to buy. All covered.</h2>
     <div class="cap">
       <div class="capl">
         <span class="capk">Fixed recruitment cost</span>
@@ -372,17 +381,40 @@ footer b{color:#fff}
         </ul>
         <button type="button" class="btn pick" data-pick="C">Choose Option C</button>
       </div>
+      <div class="opt c" data-opt="D"><span class="tag">Hourly</span>
+        <h3>Option D · Hourly</h3>
+        <div class="price"><b>£5</b><span>per worker, per hour</span></div>
+        <p class="calc">16 workers × 11 shifts a fortnight × £5/hr<br>≈ £19,000–£23,000 a month (10–12 hour shifts)</p>
+        <ul>
+          <li>Already below our normal hourly rate, as APC runs the payroll</li>
+          <li>Charged only on timesheeted hours, days or nights</li>
+          <li>Timesheets submitted directly by each worker; invoiced weekly</li>
+          <li>No placement fee: if a worker leaves, billing for that position stops</li>
+          <li>Cost rises with every hour, night shift and overtime worked</li>
+        </ul>
+        <button type="button" class="btn pick" data-pick="D">Choose Option D</button>
+      </div>
     </div>
     <div class="cmpx">
       <div class="cmph"><b>Total cost to APC for all 16 trades</b><span>Over the c. 6 months remaining</span></div>
       <div class="cr a"><div class="cl"><b>Option A · Flat fee</b><em>Lowest cost</em><span>£4,000 per hire, paid once · 1 free replacement per hire</span></div><div class="cb"><div class="track"><i class="cbar" style="width:18.5%"></i></div></div><div class="cv">£64,000</div></div>
       <div class="cr b"><div class="cl"><b>Option B · Full cover</b><span>£5,000 per hire · £40,000 Jan + £40,000 Feb · unlimited replacements</span></div><div class="cb"><div class="track"><i class="cbar" style="width:23.1%"></i></div></div><div class="cv">£80,000</div></div>
       <div class="cr c"><div class="cl"><b>Option C · Monthly</b><span>£16,000 a month if all 16 work the full 6 months · unlimited replacements</span></div><div class="cb"><div class="track"><i class="cbar" style="width:27.8%"></i></div></div><div class="cv">≈ £96,000</div></div>
+      <div class="cr c"><div class="cl"><b>Option D · Hourly</b><span>£5 per worker per hour · 11 shifts a fortnight · 10–12 hour shifts</span></div><div class="cb"><div class="track"><i class="cbar" style="width:33.1%"></i><i class="ext" style="width:6.6%"></i></div></div><div class="cv">£114,400 – £137,280</div></div>
       <div class="cr m"><div class="cl"><b>Standard agency fee</b><span>12.5–18% of annualised earnings close to £120,000 (£15,000–£21,600 per hire)</span></div><div class="cb"><div class="track"><i class="cbar" style="width:69.4%"></i><i class="ext" style="width:30.6%"></i></div></div><div class="cv">£240,000 – £345,600</div></div>
     </div>
     <div class="savex">
       <div><b>£176,000+</b><span>Option A saves at least this against a standard agency fee</span></div>
       <div><b>£32,000</b><span>Option A costs this much less than Option C over 6 months</span></div>
+    </div>
+    <div class="mgx">
+      <div class="mgh"><b>Every option is below Syntech’s standard margin</b><span>Our standard margin is 18–22% of pay. Because APC employs and pays the trades directly, we carry no payroll costs, and every option here is priced below that. As a share of a worker’s taxable day-shift pay over 6 months:</span></div>
+      <div class="mgr std"><span>Syntech standard</span><b>18–22%</b></div>
+      <div class="mgr"><span>Option D · £5 per hour</span><b>c. 14–17%</b></div>
+      <div class="mgr"><span>Option C · £1,000 per month</span><b>c. 11.5%</b></div>
+      <div class="mgr"><span>Option B · £5,000 per hire</span><b>c. 9.6%</b></div>
+      <div class="mgr a"><span>Option A · £4,000 per hire</span><b>c. 7.7%</b></div>
+      <p>Based on APC’s day-shift taxable pay of £4,009 per fortnight over 13 fortnights. Option D shown for 10–12 hour shifts.</p>
     </div>
   </section>
 
@@ -390,14 +422,15 @@ footer b{color:#fff}
     <div class="eyebrow">03 · Free replacement guarantee</div>
     <h2>Every option is covered.</h2>
     <div class="guar">
-      <div class="big"><b>3</b><span>options, every one with free replacements</span></div>
+      <div class="big"><b>4</b><span>options, every one covered</span></div>
       <div>
         <p>If a worker introduced by Syntech leaves, or is released by APC for reasons other than those excluded below, Syntech will source and supply a replacement free of charge.</p>
         <div class="conds">
           <div><b>Option A</b><span>One free replacement per hire, at any point on the project.</span></div>
           <div><b>Option B</b><span>Unlimited free replacements for the whole project.</span></div>
           <div><b>Option C</b><span>Unlimited free replacements. Billing for the position stops from the day the worker leaves until the replacement starts.</span></div>
-          <div><b>Payment condition</b><span>Option A: the fee for that hire paid in full. Option B: both halves for that hire paid by 31 January and 28 February 2027. Option C: monthly invoices paid on time.</span></div>
+          <div><b>Option D</b><span>No placement fee. Billing for a position stops when a worker leaves and restarts on the replacement’s timesheeted hours.</span></div>
+          <div><b>Payment condition</b><span>Option A: the fee for that hire paid in full. Option B: both halves for that hire paid by 31 January and 28 February 2027. Option C and D: invoices paid on time.</span></div>
           <div><b>Exclusions</b><span>Does not apply where a worker is released through redundancy, demobilisation or the end of the project, or where the role changes materially.</span></div>
         </div>
       </div>
@@ -411,6 +444,7 @@ footer b{color:#fff}
         <div class="tt a"><span class="ttag">Lowest cost</span><h4>Option A · Flat fee</h4><div class="tp"><b>£4,000</b><span>per hire</span></div><div class="tr"><span>Invoiced</span><b>Once per hire</b></div><div class="tr"><span>Paid</span><b>One-off fee</b></div><div class="tr"><span>Replacements</span><b>1 free per hire</b></div></div>
         <div class="tt b"><span class="ttag">Full cover</span><h4>Option B · Full cover</h4><div class="tp"><b>£5,000</b><span>per hire</span></div><div class="tr"><span>Invoiced</span><b>Two halves per hire</b></div><div class="tr"><span>Paid</span><b>£2,500 by 31 Jan 2027<br>£2,500 by 28 Feb 2027</b></div><div class="tr"><span>Replacements</span><b>Unlimited, whole project</b></div></div>
         <div class="tt c"><span class="ttag">Pay as you go</span><h4>Option C · Monthly</h4><div class="tp"><b>£1,000</b><span>per worker / month</span></div><div class="tr"><span>Invoiced</span><b>Monthly, per worker on site</b></div><div class="tr"><span>Paid</span><b>Monthly</b></div><div class="tr"><span>Replacements</span><b>Unlimited, whole project</b></div></div>
+        <div class="tt c"><span class="ttag">Hourly</span><h4>Option D · Hourly</h4><div class="tp"><b>£5</b><span>per worker / hour</span></div><div class="tr"><span>Invoiced</span><b>Weekly, from timesheets</b></div><div class="tr"><span>Paid</span><b>On hours worked</b></div><div class="tr"><span>Replacements</span><b>No fee; billed on hours</b></div></div>
     </div>
     <div class="tt2">
       <div><b>Contingent</b><span>No fee unless a worker mobilises on site</span></div>
@@ -476,6 +510,6 @@ footer b{color:#fff}
 
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-<script src="sign.js?v=12"></script>
+<script src="sign.js?v=13"></script>
 </body>
 </html>
