@@ -14,7 +14,7 @@ const hex = buf => crypto.subtle.digest('SHA-256', buf).then(b => [...new Uint8A
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
 const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
 const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £1,000 per worker per month, pay as you go', D:'Option D - £5 per worker per hour worked'};
-const PICK = {A:['Option A · £4,000 per hire','One-off fee per hire, paid in full. One free replacement.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £1,000 per worker, per month','Pay as you go, unlimited replacements. Invoiced monthly per worker on site.'], D:['Option D · £5 per worker, per hour','Charged on hours worked, days or nights. APC sends one total of hours for all contractors each fortnight.']};
+const PICK = {A:['Option A · £4,000 per hire','One-off fee per hire, paid in full. One free replacement.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £1,000 per worker, per month','Pay as you go, unlimited replacements. Invoiced monthly per worker on site.'], D:['Option D · £5 per worker, per hour','Charged on hours worked, days or nights. Invoiced fortnightly on the total hours APC confirms for all contractors.']};
 const ready = () => !!st.option && st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
 
 async function load() {
