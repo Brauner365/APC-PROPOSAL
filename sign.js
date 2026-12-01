@@ -94,7 +94,7 @@ async function seal(sig) {
   const navy = rgb(27/255, 42/255, 107/255), ink = rgb(.07,.07,.07), grey = rgb(.37,.37,.35), line = rgb(.6,.6,.59), red = rgb(232/255,48/255,42/255), white = rgb(1,1,1);
   const pages = doc.getPages(), p7 = pages[pages.length - 1];
   const fit = (f, t, max, s) => { while (s > 6 && f.widthOfTextAtSize(t, s) > max) s -= .5; return s; };
-  const blank = ([x0, t, x1, b], under = true) => { p7.drawRectangle({x:x0-2, y:PH-b-2, width:x1-x0+4, height:b-t+4, color:white}); if (under) p7.drawLine({start:{x:x0, y:PH-b}, end:{x:x0+232.5, y:PH-b}, thickness:.75, color:line}); };
+  const blank = ([x0, t, x1, b], under = true) => { p7.drawRectangle({x:x0-2, y:PH-b-2, width:x1-x0+4, height:b-t+4, color:white}); if (under) p7.drawLine({start:{x:x0, y:PH-b}, end:{x:x1, y:PH-b}, thickness:.75, color:line}); };
   blank(BOX.sig); const [sx0, st0, sx1, sb] = BOX.sig;
   if (sig.method === 'draw') { const img = await doc.embedPng(sig.drawn); const sc = Math.min((sx1-sx0)/img.width, (sb-st0-4)/img.height); p7.drawImage(img, {x:sx0, y:PH-sb+2, width:img.width*sc, height:img.height*sc}); }
   else { const t = clean(sig.name); p7.drawText(t, {x:sx0+2, y:PH-sb+8, size:fit(script, t, sx1-sx0, 30), font:script, color:navy}); }
