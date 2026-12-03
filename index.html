@@ -266,13 +266,23 @@ footer b{color:#fff}
 .mgx p{margin:10px 0 0;color:var(--mut);font-size:13px}
 
 @media(max-width:860px){.opts,.tt3{grid-template-columns:1fr}.mgx{padding:18px}}
+.ratebox{background:#fff;border-radius:16px;border:1px solid #e6e6e2;overflow:hidden;margin-top:22px}
+.rbh{background:#0b0b0b;color:#fff;padding:22px 26px;display:flex;align-items:baseline;gap:14px;border-bottom:3px solid #E8302A}
+.rbh b{font:800 44px Montserrat,sans-serif;color:#E8302A}.rbh span{font-size:16px;color:#ddd}
+.rbr{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:14px 26px;border-top:1px solid #eee;font-size:15px}
+.rbr span{color:#666;font-weight:600}.rbr b{font-weight:500}
+.how{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.how>div{background:#fff;border:1px solid #e6e6e2;border-radius:14px;padding:18px 20px;border-top:3px solid #E8302A}
+.how b{display:block;font:700 16px Montserrat,sans-serif;margin-bottom:6px}.how span{font-size:14.5px;line-height:1.55;color:#333}
+.tnote{margin-top:18px;font-size:14px;color:#555}.tnote a{color:#E8302A}
+@media(max-width:860px){.how{grid-template-columns:1fr}.rbr{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body id="top">
 
 <header class="bar"><div class="wrap">
   <a class="wm" href="#top" aria-label="Syntech Recruitment"><img src="chev.png" alt=""><span>SYNTECH</span></a>
-  <nav><a href="#requirement">Requirement</a><a href="#fees">Fees</a><a href="#guarantee">Guarantee</a><a href="#terms">Terms</a><a href="#portal">Portal</a><a class="btn sm" href="#sign" id="topsign">Review &amp; sign</a></nav>
+  <nav><a href="#requirement">Requirement</a><a href="#rate">Rate</a><a href="#terms">How it works</a><a href="#portal">Portal</a><a class="btn sm" href="#sign" id="topsign">Review &amp; sign</a></nav>
 </div></header>
 
 <div class="hero"><img class="hb" src="logo.png" alt=""><div class="hr"></div><div class="wrap">
@@ -289,148 +299,53 @@ footer b{color:#fff}
 
 <div class="wrap">
   <div class="stats">
-    <div class="stat hl"><span>Option A · Flat fee</span><b>£4,000</b><em>per hire · 1 free replacement</em></div>
-    <div class="stat hl"><span>Option B · Full cover</span><b>£5,000</b><em>per hire · unlimited replacements (for the duration of the contract)</em></div>
-    <div class="stat"><span>Option C · Hourly</span><b>£4.50</b><em>per worker, per hour worked</em></div>
+    <div class="stat hl"><span>Rate</span><b>£4.50</b><em>per worker, per hour worked</em></div>
+    <div class="stat"><span>Placement fee</span><b>£0</b><em>contingent: no fee unless a worker mobilises</em></div>
+    <div class="stat"><span>Transfer fee</span><b>£0</b><em>every worker employed directly by APC</em></div>
   </div>
-  <div class="paysplit"><b>How you pay</b><div class="pp"><span><strong>A</strong> £4,000 one-off per hire</span><span><strong>B</strong> £2,500 end Jan + £2,500 end Feb</span><span><strong>C</strong> fortnightly, with your payroll</span></div></div>
+  <div class="paysplit"><b>How you pay</b><div class="pp"><span>One total of hours each fortnight</span><span>Total × £4.50 + VAT</span><span>Paid with your payroll</span></div></div>
 
   <section class="s" id="requirement">
     <div class="eyebrow">01 · The requirement</div>
-    <h2>A fixed-cost route to 16 trades.</h2>
-    <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Syntech is contracted to deliver across the whole project. APC chooses a flat introduction fee per hire or an hourly rate; each worker is employed directly by APC.</p>
+    <h2>4 welders now. 12 more from 4 January.</h2>
+    <p class="lead">APC is mobilising 16 trades with heavy industry experience for the remaining c. 6 months of the boiler installation. Each worker is employed directly by APC on PAYE, working an 11 on / 3 off rotation, days or nights.</p>
     <div class="rq3">
-      <div class="rq">
-        <div class="rqh"><div><b>FCAW/MIG Welders</b><span class="chip">ASAP</span></div><div class="rqn">4<small>heads</small></div></div>
-        <div class="rqo a"><span>Option A</span><b>£16,000</b></div>
-        <div class="rqo"><span>Option B</span><b>£20,000</b></div>
-      </div>
-      <div class="rq">
-        <div class="rqh"><div><b>Plater/Fabricators</b><span class="chip k">4 Jan 2027</span></div><div class="rqn">6<small>heads</small></div></div>
-        <div class="rqo a"><span>Option A</span><b>£24,000</b></div>
-        <div class="rqo"><span>Option B</span><b>£30,000</b></div>
-      </div>
-      <div class="rq">
-        <div class="rqh"><div><b>Pipe Fitters</b><span class="chip k">4 Jan 2027</span></div><div class="rqn">6<small>heads</small></div></div>
-        <div class="rqo a"><span>Option A</span><b>£24,000</b></div>
-        <div class="rqo"><span>Option B</span><b>£30,000</b></div>
-      </div>
+      <div class="rq"><div class="rqh"><div><b>FCAW/MIG Welders</b><span class="chip">ASAP</span></div><div class="rqn">4<small>heads</small></div></div></div>
+      <div class="rq"><div class="rqh"><div><b>Plater/Fabricators</b><span class="chip k">4 Jan 2027</span></div><div class="rqn">6<small>heads</small></div></div></div>
+      <div class="rq"><div class="rqh"><div><b>Pipe Fitters</b><span class="chip k">4 Jan 2027</span></div><div class="rqn">6<small>heads</small></div></div></div>
     </div>
-    <div class="rqt">
-      <div class="rqt1"><b>16</b><span>trades in total</span></div>
-      <div class="rqt2 a"><span>Option A</span><b>£64,000</b><em>one-off fees</em></div>
-      <div class="rqt2"><span>Option B</span><b>£80,000</b><em>£40k Jan + £40k Feb</em></div>
-    </div>
-    <div class="rqs"><span>11 on / 3 off, days and nights</span><span>Travel paid on mobilisation and monthly</span><span>All PAYE, directly employed by APC</span></div>
-    <div class="scale"><div class="sci">+</div><div><b>Easily scalable</b><p>Need more support as the project develops? Additional headcount, extra trades such as riggers, mechanical fitters or welding supervisors, or cover for a programme change can be added at any point on the same fee model, with every new candidate going straight onto your portal.</p></div></div>
+    <div class="rqs"><span>16 trades in total</span><span>11 on / 3 off, days and nights</span><span>All PAYE, directly employed by APC</span></div>
+    <div class="scale"><div class="sci">+</div><div><b>Easily scalable</b><p>Additional headcount or trades, such as riggers, mechanical fitters or welding supervisors, can be added at any time on the same terms, with every new candidate going straight onto your portal.</p></div></div>
   </section>
 
-  <section class="s" id="fees">
-    <div class="eyebrow">02 · Fees</div>
-    <h2>Three ways to buy. All covered.</h2>
-    <div class="cap">
-      <div class="capl">
-        <span class="capk">Fixed recruitment cost</span>
-        <h3>One number for finance.</h3>
-        <p>Choose a flat fee and APC’s recruitment cost for all 16 trades is capped from day one. With the hours involved and the 11 on / 3 off rotation, it’s far easier to budget than an hourly rate: the cost stays the same however many hours, nights or overtime the crew put in, and however long the project runs. Budget it once, sign it off, done.</p>
-      </div>
-      <div class="capr">
-        <div class="capv a"><span>Option A · capped at</span><b>£64,000</b><em>16 hires, 1 free replacement each</em></div>
-        <div class="capv"><span>Option B · capped at</span><b>£80,000</b><em>16 hires, unlimited replacements</em></div>
-      </div>
-    </div>
-    <div class="opts">
-      <div class="opt a" data-opt="A"><span class="tag">Lowest cost</span>
-        <h3>Option A · Flat fee</h3>
-        <div class="price"><b>£4,000</b><span>per hire, one-off</span></div>
-        <p class="calc">16 hires × £4,000 = £64,000</p>
-        <ul>
-          <li>One fee per hire, regardless of hours, shift pattern, overtime or how long the project runs</li>
-          <li>One free replacement per hire, at any point on the project</li>
-          <li>Contingent: no fee unless a worker mobilises on site</li>
-          <li>Paid in full as a single one-off fee per hire</li>
-        </ul>
-        <button type="button" class="btn pick" data-pick="A">Choose Option A</button>
-      </div>
-      <div class="opt a" data-opt="B"><span class="tag">Full project cover</span>
-        <h3>Option B · Full cover</h3>
-        <div class="price"><b>£5,000</b><span>per hire, one-off</span></div>
-        <p class="calc">16 hires × £5,000 = £80,000</p>
-        <ul>
-          <li>One fee per hire, regardless of hours, shift pattern, overtime or how long the project runs</li>
-          <li>Unlimited free replacements for the whole project</li>
-          <li>Contingent: no fee unless a worker mobilises on site</li>
-          <li>Paid in two halves per hire: £2,500 by end of January, £2,500 by end of February</li>
-        </ul>
-        <button type="button" class="btn pick" data-pick="B">Choose Option B</button>
-      </div>
-      <div class="opt c" data-opt="C"><span class="tag">Hourly</span>
-        <h3>Option C · Hourly</h3>
-        <div class="price"><b>£4.50</b><span>per worker, per hour</span></div>
-        <p class="calc">16 workers × 94–114 hours a fortnight × £4.50/hr<br>≈ £14,700–£17,800 a month</p>
-        <ul>
-          <li>Already below our normal hourly rate, as APC runs the payroll</li>
-          <li>Charged only on hours worked, days or nights</li>
-          <li>Invoiced fortnightly: APC confirms the total hours worked by all 16 contractors, and we bill that total × £4.50</li>
-          <li>Paid fortnightly, on the same cycle as APC pays the workers</li>
-          <li>No placement fee: if a worker leaves, billing for that position stops</li>
-        </ul>
-        <button type="button" class="btn pick" data-pick="C">Choose Option C</button>
-      </div>
-    </div>
-    <div class="cmpx">
-      <div class="cmph"><b>Total cost to APC for all 16 trades</b><span>Over the c. 6 months remaining</span></div>
-      <div class="cr a"><div class="cl"><b>Option A · Flat fee</b><em>Lowest cost</em><span>£4,000 per hire, paid once · 1 free replacement per hire</span></div><div class="cb"><div class="track"><i class="cbar" style="width:18.5%"></i></div></div><div class="cv">£64,000</div></div>
-      <div class="cr b"><div class="cl"><b>Option B · Full cover</b><span>£5,000 per hire · £40,000 Jan + £40,000 Feb · unlimited replacements</span></div><div class="cb"><div class="track"><i class="cbar" style="width:23.1%"></i></div></div><div class="cv">£80,000</div></div>
-      <div class="cr c"><div class="cl"><b>Option C · Hourly</b><span>£4.50 per worker per hour · 94–114 hours a fortnight</span></div><div class="cb"><div class="track"><i class="cbar" style="width:25.5%"></i><i class="ext" style="width:5.4%"></i></div></div><div class="cv">£87,984 – £106,704</div></div>
-      <div class="cr m"><div class="cl"><b>Standard agency fee</b><span>12.5–18% of annualised earnings close to £120,000 (£15,000–£21,600 per hire)</span></div><div class="cb"><div class="track"><i class="cbar" style="width:69.4%"></i><i class="ext" style="width:30.6%"></i></div></div><div class="cv">£240,000 – £345,600</div></div>
-    </div>
-    <div class="savex">
-      <div><b>£176,000+</b><span>Option A saves at least this against a standard agency fee</span></div>
-      <div><b>£23,000+</b><span>Option A costs at least this much less than the hourly option over 6 months</span></div>
-    </div>
-    <div class="mgx">
-      <div class="mgh"><b>Every option is below Syntech’s standard margin</b><span>Our standard margin is 18–22% of pay. Because APC employs and pays the trades directly, we carry no payroll costs, and every option here is priced below that. As a share of a worker’s taxable day-shift pay over 6 months:</span></div>
-      <div class="mgr std"><span>Syntech standard</span><b>18–22%</b></div>
-      <div class="mgr"><span>Option C · £4.50 per hour</span><b>c. 11–13%</b></div>
-      <div class="mgr"><span>Option B · £5,000 per hire</span><b>c. 9.6%</b></div>
-      <div class="mgr a"><span>Option A · £4,000 per hire</span><b>c. 7.7%</b></div>
-      <p>Based on APC’s day-shift taxable pay of £4,009 per fortnight over 13 fortnights. Option C shown for 94–114 hours a fortnight.</p>
-    </div>
-  </section>
-
-  <section class="s" id="guarantee">
-    <div class="eyebrow">03 · Free replacement guarantee</div>
-    <h2>Every option is covered.</h2>
-    <div class="guar">
-      <div class="big"><b>3</b><span>options, every one covered</span></div>
-      <div>
-        <p>If a worker introduced by Syntech leaves, or is released by APC for reasons other than those excluded below, Syntech will source and supply a replacement free of charge.</p>
-        <div class="conds">
-          <div><b>Option A</b><span>One free replacement per hire, at any point on the project.</span></div>
-          <div><b>Option B</b><span>Unlimited free replacements for the whole project.</span></div>
-          <div><b>Option C</b><span>No placement fee. Billing for a position stops when a worker leaves and restarts on the replacement’s hours.</span></div>
-          <div><b>Payment condition</b><span>Option A: the fee for that hire paid in full. Option B: both halves for that hire paid by 31 January and 28 February 2027. Option C: each fortnightly invoice paid with that fortnight’s payroll.</span></div>
-          <div><b>Exclusions</b><span>Does not apply where a worker is released through redundancy, demobilisation or the end of the project, or where the role changes materially.</span></div>
-        </div>
-      </div>
+  <section class="s" id="rate">
+    <div class="eyebrow">02 · The rate</div>
+    <h2>One hourly rate. No placement fee.</h2>
+    <div class="ratebox">
+      <div class="rbh"><b>£4.50</b><span>per worker, per hour worked</span></div>
+      <div class="rbr"><span>Applies to</span><b>Every hour worked by each worker introduced by Syntech: days, nights, weekends and overtime, at the same rate</b></div>
+      <div class="rbr"><span>Placement fee</span><b>None</b></div>
+      <div class="rbr"><span>Hours</span><b>APC confirms one total of hours worked by all Syntech-introduced workers for each fortnightly pay period</b></div>
+      <div class="rbr"><span>Invoiced</span><b>Fortnightly: total hours × £4.50, plus VAT</b></div>
+      <div class="rbr"><span>Paid</span><b>Fortnightly, on the same cycle as APC’s payroll for that period</b></div>
+      <div class="rbr"><span>Replacements</span><b>No charge. If a worker leaves, billing for that position stops and restarts on the replacement’s hours</b></div>
     </div>
   </section>
 
   <section class="s" id="terms">
-    <div class="eyebrow">04 · Commercial terms</div>
+    <div class="eyebrow">03 · How it works</div>
     <h2>Simple terms.</h2>
-    <div class="tt3">
-        <div class="tt a"><span class="ttag">Lowest cost</span><h4>Option A · Flat fee</h4><div class="tp"><b>£4,000</b><span>per hire</span></div><div class="tr"><span>Invoiced</span><b>Once per hire</b></div><div class="tr"><span>Paid</span><b>One-off fee</b></div><div class="tr"><span>Replacements</span><b>1 free per hire</b></div></div>
-        <div class="tt b"><span class="ttag">Full cover</span><h4>Option B · Full cover</h4><div class="tp"><b>£5,000</b><span>per hire</span></div><div class="tr"><span>Invoiced</span><b>Two halves per hire</b></div><div class="tr"><span>Paid</span><b>£2,500 by 31 Jan 2027<br>£2,500 by 28 Feb 2027</b></div><div class="tr"><span>Replacements</span><b>Unlimited, whole project</b></div></div>
-        <div class="tt c"><span class="ttag">Hourly</span><h4>Option C · Hourly</h4><div class="tp"><b>£4.50</b><span>per worker / hour</span></div><div class="tr"><span>Invoiced</span><b>Fortnightly, on total hours worked</b></div><div class="tr"><span>Paid</span><b>Fortnightly, with your payroll</b></div><div class="tr"><span>Replacements</span><b>No fee; billed on hours</b></div></div>
+    <div class="how">
+      <div><b>Employment</b><span>Every worker is employed directly by APC on PAYE, as required by the site agreement. APC is the employer and is responsible for pay, tax, National Insurance, pension, holiday pay, inductions, health and safety and supervision. Syntech does not pay the workers.</span></div>
+      <div><b>Contingent</b><span>No fee is payable for any worker who does not mobilise on site. The hourly fee starts from each worker’s first hour on site.</span></div>
+      <div><b>Hours, invoicing and payment</b><span>Each fortnight APC confirms one total of hours worked by all Syntech-introduced workers. Syntech invoices that total × £4.50, plus VAT, and each invoice is paid on the same fortnightly cycle as APC’s payroll.</span></div>
+      <div><b>Leavers and replacements</b><span>If a worker leaves or is released, billing for that position stops from their last hour worked. Syntech will use reasonable endeavours to provide a replacement within 14 days at no extra charge, and billing restarts on the replacement’s hours.</span></div>
+      <div><b>No transfer fee</b><span>No transfer fee is payable for APC employing the workers directly on the Edmonton project. If APC uses a Syntech-introduced worker on any other project or site within 9 months of their introduction, the same hourly fee applies to those hours.</span></div>
+      <div><b>Permanent roles</b><span>Permanent roles in the wider APC business are covered by Syntech’s Permanent Terms of Business, on either a flat fee or a 13.5% fee.</span></div>
     </div>
-    <div class="tt2">
-      <div><b>Contingent</b><span>No fee unless a worker mobilises on site</span></div>
-      <div><b>VAT</b><span>All fees exclude VAT</span></div>
-    </div>
+    <p class="tnote">Once signed, this proposal forms the Contractor Schedule under Syntech’s Standard Terms of Business – Supply of Contractor Services to Clients, as varied in the Appendix to the <a href="proposal.pdf" download="Syntech-APC-Rate-Proposal.pdf">proposal PDF</a>. All fees exclude VAT.</p>
 
-    <div class="eyebrow" style="margin-top:56px">05 · With every CV</div>
+    <div class="eyebrow" style="margin-top:56px">04 · With every CV</div>
     <h2>Site-ready paperwork.</h2>
     <ul class="ticks tk2">
       <li>Up-to-date CV and any training certificates</li>
@@ -455,10 +370,10 @@ footer b{color:#fff}
   </section>
 
   <section class="s">
-    <div class="eyebrow">06 · Next steps</div>
+    <div class="eyebrow">05 · Next steps</div>
     <h2>From signature to site.</h2>
     <div class="steps3">
-      <div><em>01</em><b>Sign</b><span>APC chooses an option and signs below.</span></div>
+      <div><em>01</em><b>Sign</b><span>APC signs below.</span></div>
       <div><em>02</em><b>Welder CVs</b><span>Syntech begins submitting welder CVs immediately for the ASAP requirement.</span></div>
       <div><em>03</em><b>4 January</b><span>Plater/fabricator and pipe fitter CVs follow for the 4 January mobilisation.</span></div>
     </div>
@@ -468,7 +383,7 @@ footer b{color:#fff}
 <div class="signwrap" id="sign"><div class="wrap">
   <div class="eyebrow">Agreement · Electronic signature</div>
   <h2 class="mont" style="font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:10px 0 8px;font-weight:800">Sign the proposal</h2>
-  <p class="lead" style="font-size:16px">By signing, both parties agree to the fee option selected below, the free replacement guarantee and commercial terms above for the supply of 16 trades to the Edmonton Waste-to-Energy Boiler Installation.</p>
+  <p class="lead" style="font-size:16px">By signing, APC accepts this proposal as the Contractor Schedule under Syntech’s Standard Terms of Business – Supply of Contractor Services, as varied in the Appendix to the proposal PDF, for the supply of 16 trades to the Edmonton Waste-to-Energy Boiler Installation.</p>
   <div class="parties">
     <div class="card syn">
       <div class="who">Signed for Syntech Recruitment</div>
@@ -484,11 +399,11 @@ footer b{color:#fff}
 
 <footer><div class="wrap">
   <span><b>Syntech Recruitment</b> · 22-24 Park Street, Camberley GU15 3PL · 01276 405 870</span>
-  <span class="vfy"><a href="proposal.pdf" download="Syntech-Trades-Supply-Proposal.pdf" style="color:#fff">Download as PDF</a><span>·</span><span>Check a copy is unchanged:</span><label>Verify a PDF<input type="file" accept="application/pdf" id="vfile" hidden></label><span id="vres"></span></span>
+  <span class="vfy"><a href="proposal.pdf" download="Syntech-APC-Rate-Proposal.pdf" style="color:#fff">Download as PDF</a><span>·</span><span>Check a copy is unchanged:</span><label>Verify a PDF<input type="file" accept="application/pdf" id="vfile" hidden></label><span id="vres"></span></span>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-<script src="sign.js?v=20"></script>
+<script src="sign.js?v=21"></script>
 </body>
 </html>

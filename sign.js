@@ -8,12 +8,12 @@ const H = {apikey: KEY, authorization: 'Bearer ' + KEY};
 const box = document.getElementById('apc'), $ = s => box.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = iso => new Date(iso).toLocaleString('en-GB', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
-const st = {status:undefined, err:'', method:'type', name:'', position:'', email:'', option:'', img:null, read:false, erec:false, consent:false, declining:false, reason:'', busy:false, signedBlob:null, consentAt:null};
+const st = {status:undefined, err:'', method:'type', name:'', position:'', email:'', option:'C', img:null, read:false, erec:false, consent:false, declining:false, reason:'', busy:false, signedBlob:null, consentAt:null};
 const rpc = async (fn, args) => { const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method:'POST', headers:{...H, 'content-type':'application/json'}, body:JSON.stringify(args || {})}); const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'The signing service didn’t answer'); return j; };
 const hex = buf => crypto.subtle.digest('SHA-256', buf).then(b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''));
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
 const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
-const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £4.50 per worker per hour worked'};
+const OPTS = {C:'£4.50 per worker, per hour worked'};
 const PICK = {A:['Option A · £4,000 per hire','One-off fee per hire, paid in full. One free replacement.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £4.50 per worker, per hour','Charged on hours worked, days or nights. Invoiced and paid fortnightly, with APC’s payroll, on the total hours APC confirms.']};
 const ready = () => !!st.option && st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
 
@@ -26,13 +26,11 @@ function view() {
   const s = st.status, hd = `<div class="who">Signed for the client</div><h3>Atlantic Projects Company</h3>`;
   if (s && s.status === 'signed') return `${hd}<div class="done"><div class="tick">✓</div>
     <div class="fld"><span>Signature</span><div><span class="sigtxt">${esc(s.name)}</span></div></div>
-    <p style="margin:0 0 16px">Signed by <b>${esc(s.name)}</b> on ${fmt(s.at)}.${s.option ? ` Fee option: <b>Option ${esc(s.option)}</b>.` : ''}</p>
+    <p style="margin:0 0 16px">Signed by <b>${esc(s.name)}</b> on ${fmt(s.at)}. Rate: <b>£4.50 per worker, per hour worked</b>.</p>
     <button class="btn" data-act="dl-signed">Download the signed PDF</button>
     <p class="fine">Sealed copy fingerprint (SHA-256)</p><div class="mono">${esc(s.finalHash)}</div></div>`;
   if (s && s.status === 'declined') return `${hd}<p>This proposal was declined on ${fmt(s.at)}.</p><p class="muted">Reason: ${esc(s.reason)}</p><p>Syntech will be in touch. Call 01276 405 870 to talk it through.</p>`;
   return `${hd}
-    <div style="font-weight:600;font-size:14px;margin-bottom:8px">Fee option <span class="muted" style="font-weight:400">(required)</span></div>
-    <div class="optpick" role="radiogroup" aria-label="Fee option">${['A','B','C'].map(k => `<label class="${st.option === k ? 'on' : ''}"><input type="radio" name="feeopt" data-bind="option" value="${k}" ${st.option === k ? 'checked' : ''}><div><b>${esc(PICK[k][0])}</b><span>${esc(PICK[k][1])}</span></div></label>`).join('')}</div>
     <div class="seg" role="group" aria-label="Signature method"><button type="button" data-act="method" data-v="type" aria-pressed="${st.method === 'type'}">Type</button><button type="button" data-act="method" data-v="draw" aria-pressed="${st.method === 'draw'}">Draw</button></div>
     ${st.method === 'type'
       ? `<div class="pad"><span class="sigtxt" data-preview>${esc(st.name.trim() || 'Your signature')}</span></div>`
@@ -43,7 +41,7 @@ function view() {
     </div>
     <label class="f">Work email<input data-bind="email" type="email" autocomplete="email" value="${esc(st.email)}"></label>
     <label class="check"><input type="checkbox" data-bind="erec" ${st.erec ? 'checked' : ''}><span>I agree to receive and sign this proposal electronically, and that my electronic signature has the same effect as a handwritten one.</span></label>
-    <label class="check"><input type="checkbox" data-bind="consent" ${st.consent ? 'checked' : ''}><span>I have read this proposal and confirm I’m authorised to sign on behalf of Atlantic Projects Company.</span></label>
+    <label class="check"><input type="checkbox" data-bind="consent" ${st.consent ? 'checked' : ''}><span>I have read this proposal, including the Appendix, and confirm I’m authorised to sign on behalf of Atlantic Projects Company.</span></label>
     ${st.err ? `<div class="err" role="alert">${esc(st.err)}</div>` : ''}
     <button class="btn" data-act="sign" style="width:100%;min-height:54px;margin-top:6px" ${ready() ? '' : 'disabled'}>${st.busy ? 'Signing and sealing…' : 'Sign proposal'}</button>
     <p class="fine">Your name, email, IP address, device and the time of signing are recorded, and you’ll get a sealed PDF with an audit certificate. To sign on paper instead, call 01276 405 870. <button class="link" data-act="decline-open">Decline to sign</button></p>
@@ -80,8 +78,8 @@ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { st.r
 document.querySelectorAll('a[href="proposal.pdf"]').forEach(l => l.addEventListener('click', () => track('downloaded', 'Downloaded the PDF')));
 
 /* ---------- sealing (same layout as the measured signature-page boxes) ---------- */
-const PH = 841.92;
-const BOX = {sig:[312,271.5,544.5,316.5], name:[312,345.0,544.5,370.5], pos:[312,399.0,544.5,424.5], date:[312,453.7,544.5,479.2], ini:[312,507.7,385.5,533.2], opt:[408.4,507.7,544.5,533.2]};
+const PH = 841.89;
+const BOX = {sig:[141.7,152,396.7,199.4], name:[141.7,210,396.7,230.3], pos:[141.7,241,396.7,261.1], date:[141.7,272,396.7,292.0], ini:[141.7,303,396.7,322.8]};
 const london = iso => new Date(iso).toLocaleString('en-GB', {timeZone:'Europe/London', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', timeZoneName:'short'});
 const day = iso => new Date(iso).toLocaleDateString('en-GB', {timeZone:'Europe/London', day:'numeric', month:'long', year:'numeric'});
 const clean = s => String(s ?? '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E£]/g, '');
@@ -92,7 +90,7 @@ async function seal(sig) {
   const doc = await PDFDocument.load(orig); doc.registerFontkit(fontkit);
   const script = await doc.embedFont(ttf, {subset:true}), F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold);
   const navy = rgb(27/255, 42/255, 107/255), ink = rgb(.07,.07,.07), grey = rgb(.37,.37,.35), line = rgb(.6,.6,.59), red = rgb(232/255,48/255,42/255), white = rgb(1,1,1);
-  const pages = doc.getPages(), p7 = pages[pages.length - 1];
+  const pages = doc.getPages(), p7 = pages[2]; // signature page (page 3); page 4 is the Appendix
   const fit = (f, t, max, s) => { while (s > 6 && f.widthOfTextAtSize(t, s) > max) s -= .5; return s; };
   const blank = ([x0, t, x1, b], under = true) => { p7.drawRectangle({x:x0-2, y:PH-b-2, width:x1-x0+4, height:b-t+4, color:white}); if (under) p7.drawLine({start:{x:x0, y:PH-b}, end:{x:x1, y:PH-b}, thickness:.75, color:line}); };
   blank(BOX.sig); const [sx0, st0, sx1, sb] = BOX.sig;
@@ -100,15 +98,14 @@ async function seal(sig) {
   else { const t = clean(sig.name); p7.drawText(t, {x:sx0+2, y:PH-sb+8, size:fit(script, t, sx1-sx0, 30), font:script, color:navy}); }
   const text = (box, v) => { blank(box); const [x0,,x1,b] = box; v = clean(v); p7.drawText(v, {x:x0+1, y:PH-b+5, size:fit(F, v, x1-x0, 10.5), font:F, color:ink}); };
   text(BOX.name, sig.name); text(BOX.pos, sig.position); text(BOX.date, day(sig.at));
-  text(BOX.opt, `Option ${sig.option}`);
   const ini = clean(sig.initials);
   blank(BOX.ini, false); p7.drawLine({start:{x:BOX.ini[0], y:PH-BOX.ini[3]}, end:{x:BOX.ini[2], y:PH-BOX.ini[3]}, thickness:.75, color:line});
   p7.drawText(ini, {x:BOX.ini[0]+2, y:PH-BOX.ini[3]+4, size:18, font:script, color:navy});
   // initials on every inner page: small, bottom right, above the footer rule
   for (let i = 0; i < pages.length; i++) {
     const w = script.widthOfTextAtSize(ini, 13), lab = 'Initials', lw = F.widthOfTextAtSize(lab, 6);
-    pages[i].drawText(ini, {x:544.5 - w, y:PH - 800, size:13, font:script, color:navy});
-    pages[i].drawText(lab, {x:544.5 - w - lw - 5, y:PH - 799, size:6, font:F, color:grey});
+    pages[i].drawText(ini, {x:490 - w, y:PH - 808, size:12, font:script, color:navy});
+    pages[i].drawText(lab, {x:490 - w - lw - 5, y:PH - 807, size:6, font:F, color:grey});
     pages[i].drawText(`Signed electronically - ${PID}`, {x:51, y:12, size:6.5, font:F, color:grey}); }
   // audit certificate
   const W = 595.28, M = 51; let page = doc.addPage([W, PH]), y;
@@ -117,14 +114,15 @@ async function seal(sig) {
   page.drawImage(logo, {x:M-8, y:PH-37, width:37*logo.width/logo.height, height:37});
   page.drawRectangle({x:0, y:PH-40, width:W, height:3, color:red});
   y = PH - 80; page.drawText('Audit certificate', {x:M, y, size:20, font:FB, color:ink}); y -= 18;
-  page.drawText('Trades Supply Proposal - Atlantic Projects Company - Edmonton Waste-to-Energy Boiler Installation', {x:M, y, size:9, font:F, color:grey}); y -= 28;
+  page.drawText('Rate Proposal - Atlantic Projects Company - Edmonton Waste-to-Energy Boiler Installation', {x:M, y, size:9, font:F, color:grey}); y -= 28;
   const wrap = (t, max, f, s) => { const out = []; let ln = ''; const words = clean(t).split(' ').flatMap(w => { if (f.widthOfTextAtSize(w, s) <= max) return [w]; const parts = []; let cur = ''; for (const ch of w) { if (f.widthOfTextAtSize(cur + ch, s) > max) { parts.push(cur); cur = ch; } else cur += ch; } return [...parts, cur]; }); for (const w of words) { const tr = ln ? ln + ' ' + w : w; if (f.widthOfTextAtSize(tr, s) > max && ln) { out.push(ln); ln = w; } else ln = tr; } out.push(ln); return out; };
   const row = (k, v) => { const ls = wrap(v, W-2*M-165, F, 9.5); if (y - ls.length*13 < 60) { page = doc.addPage([W, PH]); y = PH - M; } page.drawText(clean(k), {x:M, y, size:9.5, font:FB, color:ink}); ls.forEach((l, i) => page.drawText(l, {x:M+165, y:y-i*13, size:9.5, font:F, color:ink})); y -= ls.length*13 + 7; };
-  row('Document', 'Syntech Recruitment - Trades Supply Proposal (4 pages)'); row('Reference', PID);
+  row('Document', 'Syntech Recruitment - Rate Proposal, Edmonton (4 pages, including Appendix)'); row('Reference', PID);
   row('Document fingerprint', `SHA-256 of the proposal as issued: ${originalHash}`);
   row('Signed for the client', 'Atlantic Projects Company'); row('Signed by', `${sig.name}, ${sig.position} <${sig.email}>`);
   row('Signed at', london(sig.at)); row('Signature method', sig.method === 'draw' ? 'Drawn by hand on screen' : 'Typed'); row('Initials adopted', sig.initials);
-  row('Fee option selected', OPTS[sig.option]);
+  row('Rate agreed', OPTS.C);
+  row('Terms', 'Syntech Standard Terms of Business - Supply of Contractor Services to Clients, as varied in the Appendix. This proposal forms the Contractor Schedule.');
   row('Signed via', 'Syntech secure proposal link; name, position and work email entered by the signer');
   row('Consent to electronic records', sig.consentAt ? london(sig.consentAt) : 'Given before signing');
   row('Confirmation given', 'I have read this document and agree to sign it electronically, and I confirm I am authorised to sign on behalf of Atlantic Projects Company. My electronic signature is legally binding.');
@@ -163,7 +161,7 @@ box.addEventListener('click', async ev => {
   if (a === 'dl-signed') {
     t.disabled = true;
     try { const blob = st.signedBlob || await fetch(`${SB}/storage/v1/object/authenticated/apc-proposal/${st.status.path}`, {headers:H}).then(r => { if (!r.ok) throw new Error('Download failed'); return r.blob(); });
-      saveBlob(blob, 'Syntech-Trades-Supply-Proposal-signed.pdf'); }
+      saveBlob(blob, 'Syntech-APC-Rate-Proposal-signed.pdf'); }
     catch (e) { st.err = 'The signed copy couldn’t be downloaded. Please call Syntech on 01276 405 870.'; }
     t.disabled = false;
   }
