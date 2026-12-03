@@ -13,8 +13,8 @@ const rpc = async (fn, args) => { const r = await fetch(`${SB}/rest/v1/rpc/${fn}
 const hex = buf => crypto.subtle.digest('SHA-256', buf).then(b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''));
 const initials = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).slice(0, 3).join('');
 const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
-const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £5 per worker per hour worked'};
-const PICK = {A:['Option A · £4,000 per hire','One-off fee per hire, paid in full. One free replacement.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £5 per worker, per hour','Charged on hours worked, days or nights. Invoiced and paid fortnightly, with APC’s payroll, on the total hours APC confirms.']};
+const OPTS = {A:'Option A - £4,000 per hire, one free replacement', B:'Option B - £5,000 per hire, unlimited replacements', C:'Option C - £4.50 per worker per hour worked'};
+const PICK = {A:['Option A · £4,000 per hire','One-off fee per hire, paid in full. One free replacement.'], B:['Option B · £5,000 per hire','One fee per hire, unlimited replacements. Paid £2,500 end Jan + £2,500 end Feb.'], C:['Option C · £4.50 per worker, per hour','Charged on hours worked, days or nights. Invoiced and paid fortnightly, with APC’s payroll, on the total hours APC confirms.']};
 const ready = () => !!st.option && st.name.trim().split(/\s+/).length > 1 && st.position.trim() && emailOk(st.email) && (st.method === 'type' || !!st.img) && st.erec && st.consent && !st.busy;
 
 async function load() {
@@ -130,7 +130,7 @@ async function seal(sig) {
   row('Confirmation given', 'I have read this document and agree to sign it electronically, and I confirm I am authorised to sign on behalf of Atlantic Projects Company. My electronic signature is legally binding.');
   row('Read to the end', sig.readToEnd ? 'Yes, the signer scrolled through the proposal to the signing section' : 'Not recorded');
   row('IP address', sig.ip || 'Recorded by Syntech'); row('Device', sig.ua); row('Signer time zone', sig.tz || 'Not recorded');
-  row('Signed for Syntech Recruitment', 'Stephen Brauner, Director - typed signature applied 26 November 2026');
+  row('Signed for Syntech Recruitment', 'Stephen Brauner, Director - typed signature applied 3 December 2026');
   y -= 8; page.drawText('Events', {x:M, y, size:12, font:FB, color:ink}); y -= 18;
   for (const e of sig.events) row(london(e.at), `${e.type} - ${e.by || sig.email}${e.note ? ' - ' + e.note : ''}${e.ip ? ' - IP ' + e.ip : ''}`);
   y -= 6; wrap('The SHA-256 fingerprint of this completed PDF is recorded by Syntech Recruitment. Any copy can be checked at the proposal link under "Verify a document": a match proves the copy is unchanged since signing.', W-2*M, F, 8).forEach(l => { page.drawText(l, {x:M, y, size:8, font:F, color:grey}); y -= 11; });
